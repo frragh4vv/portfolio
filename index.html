@@ -1,4 +1,12 @@
-<!DOCTYPE html><!-- Last Published: Tue Aug 11 2026 19:19:21 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="landonorris.com" data-wf-page="67b5a02dc5d338960b17a7eb" data-wf-site="67b5a02dc5d338960b17a7e9" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Raghav - Full Stack &amp; 3D Web Developer</title><meta content="Official hub for British racing star Lando Norris: breaking news, 2025 race wins, exclusive merch, videos and behind-the-scenes access." name="description"/><meta content="McLaren Formula 1 Driver — Lando Norris" property="og:title"/><meta content="Official hub for British racing star Lando Norris: breaking news, 2025 race wins, exclusive merch, videos and behind-the-scenes access." property="og:description"/><meta content="./images/68eb91477bcf3ee7d055ab45_lando-OpenGraph.webp" property="og:image"/><meta content="McLaren Formula 1 Driver — Lando Norris" name="twitter:title"/><meta content="Official hub for British racing star Lando Norris: breaking news, 2025 race wins, exclusive merch, videos and behind-the-scenes access." name="twitter:description"/><meta content="./images/68eb91477bcf3ee7d055ab45_lando-OpenGraph.webp" name="twitter:image"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="./css/lando-offbrand.shared.5b4e934f7.css" rel="stylesheet" type="text/css" crossorigin="anonymous"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5">
+<!DOCTYPE html><!-- Last Published: Tue Aug 11 2026 19:19:21 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="landonorris.com" data-wf-page="67b5a02dc5d338960b17a7eb" data-wf-site="67b5a02dc5d338960b17a7e9" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Raghav — AI &amp; Data Systems Engineer</title>
+<meta content="Portfolio of Raghav — AI Engineer &amp; Data Engineer building autonomous visual crawlers, sub-250ms RAG pipelines, and zero-egress serverless systems." name="description"/>
+<meta content="Raghav — AI &amp; Data Systems Engineer" property="og:title"/>
+<meta content="Portfolio of Raghav — AI Engineer &amp; Data Engineer building autonomous visual crawlers, sub-250ms RAG pipelines, and zero-egress serverless systems." property="og:description"/>
+<meta content="Raghav — AI &amp; Data Systems Engineer" name="twitter:title"/>
+<meta content="Portfolio of Raghav — AI Engineer &amp; Data Engineer building autonomous visual crawlers, sub-250ms RAG pipelines, and zero-egress serverless systems." name="twitter:description"/>
+<meta property="og:type" content="website"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="./css/lando-offbrand.shared.5b4e934f7.css" rel="stylesheet" type="text/css" crossorigin="anonymous"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5">
 
 <!-- pre's -->
 <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin>
@@ -29,7 +37,7 @@
 <script defer src="https://lando.itsoffbrand.io/dev-js/lando.OFF+BRAND.js"></script>
 --> 
 <!-- Gold --> 
-<script defer src="./js/lando.OFF+BRAND.gold.js?v=1788707150"></script>
+<script defer src="./js/lando.OFF+BRAND.gold.js?v=1788715000"></script>
 
 <!---------------------------------------------------------------->
 
@@ -76,15 +84,101 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
   }
 </style>
 <style id="portfolio-project-pop">
-  /* Project Cards Interactive Pop on Hover */
+  /* Hero Center Lockup & Kinetic Rotator */
+  .hero-center-lockup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-brand-title {
+    font-family: 'Brier', 'MonaSans', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.8rem, 9.5vw, 8.5rem);
+    letter-spacing: -0.04em;
+    color: var(--color--lime);
+    text-transform: uppercase;
+    line-height: 0.9;
+    text-shadow: 0 0 35px rgba(210, 255, 0, 0.45), 0 0 70px rgba(210, 255, 0, 0.2);
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+    user-select: none;
+  }
+  .hero-brand-title:hover {
+    text-shadow: 0 0 50px rgba(210, 255, 0, 0.75), 0 0 95px rgba(210, 255, 0, 0.35);
+    transform: scale(1.02);
+  }
+  .hero-role-rotator {
+    margin-top: 1.25rem;
+    height: 2.2rem;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 380px;
+    max-width: 90vw;
+  }
+  .hero-role-word {
+    position: absolute;
+    font-family: 'MonaSans', monospace;
+    font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: #ffffff;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+  }
+  .hero-role-word.is-active {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+  .hero-role-word.is-prev {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  /* Smooth Nav Brand Morph */
+  .nav-brand-link {
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    cursor: pointer;
+  }
+  body.at-hero-top .nav-brand-link {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.92);
+  }
+  body.scrolled-past-hero .nav-brand-link {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  body.scrolled-past-hero .hero-center-lockup {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -65%) scale(0.85);
+  }
+
+  /* Project Cards Interactive Pop & Hover Popup Modal */
   .horizontal-item-w {
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease !important;
     cursor: pointer;
     position: relative;
   }
   .horizontal-item-w:hover {
-    transform: translateY(-12px) scale(1.03) !important;
-    z-index: 25 !important;
+    transform: translateY(-10px) scale(1.02) !important;
+    z-index: 35 !important;
   }
   .horizontal-item-img-w {
     border-radius: 8px !important;
@@ -92,17 +186,22 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     border: 1px solid rgba(210, 255, 0, 0.15) !important;
     transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease !important;
     background-color: #12140d;
+    position: relative;
   }
   .horizontal-item-w:hover .horizontal-item-img-w {
     border-color: rgba(210, 255, 0, 0.85) !important;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 35px rgba(210, 255, 0, 0.28) !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 35px rgba(210, 255, 0, 0.28) !important;
   }
   .horizontal-item-img-w img.image.is-horizontal-scroll {
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease !important;
     filter: brightness(0.92) contrast(1.02);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .horizontal-item-w:hover .horizontal-item-img-w img.image.is-horizontal-scroll {
-    filter: brightness(1.08) contrast(1.08) !important;
+    filter: brightness(0.55) contrast(1.1) !important;
+    transform: scale(1.05);
   }
   .horizontal-item-w .eyebrow-w .text-eyebrow {
     transition: color 0.35s ease, text-shadow 0.35s ease, transform 0.35s ease !important;
@@ -111,6 +210,119 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     color: var(--color--lime) !important;
     text-shadow: 0 0 14px rgba(210, 255, 0, 0.7) !important;
     transform: translateX(4px);
+  }
+
+  /* Hover Overlay Cyber Modal */
+  .project-hover-modal {
+    position: absolute;
+    inset: -14px -10px;
+    background: rgba(9, 13, 10, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 8px;
+    border: 1px solid rgba(210, 255, 0, 0.5);
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 40;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.9), 0 0 30px rgba(210, 255, 0, 0.25);
+  }
+  .horizontal-item-w:hover .project-hover-modal {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .modal-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .modal-status-badge {
+    font-family: 'MonaSans', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color--lime);
+    background: rgba(210, 255, 0, 0.12);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(210, 255, 0, 0.3);
+  }
+  .modal-heading {
+    font-family: 'Brier', 'MonaSans', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+  .modal-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.45rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .modal-bullets li {
+    font-family: 'MonaSans', sans-serif;
+    font-size: 0.76rem;
+    line-height: 1.32;
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+    padding-left: 1rem;
+  }
+  .modal-bullets li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--color--lime);
+    font-size: 0.9rem;
+  }
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+  .modal-tag {
+    font-family: 'MonaSans', monospace;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .modal-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    background: var(--color--lime);
+    color: #0b0f0c !important;
+    font-family: 'MonaSans', monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    cursor: pointer;
+  }
+  .modal-explore-btn:hover {
+    background: #ffffff;
+    box-shadow: 0 0 20px rgba(210, 255, 0, 0.6);
+    transform: translateY(-2px);
   }
 </style>
 
@@ -1253,7 +1465,17 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
       </div>
     </a>
   </div>
-</div><div data-start="hidden" overflow-clip="x" class="page-w"><main data-taxi="" class="main-w"><div data-page="home" data-taxi-view="" class="taxi-w"><div class="home-title-w"><h1 class="screen-reader">Raghav</h1><h2 class="screen-reader">Full Stack &amp; 3D Web Developer</h2></div><div data-designmode-white="" data-sticky-hero="track" data-gl-track="head" class="sticky-track home-hero"><div class="sticky-item home-hero"><section data-hero-animation-container=""  class="s home-hero"><div class="c home-hero"><div data-gl="head"  data-sticky-hero="canvas" class="gl-canvas"></div><div class="home-hero-next-race-w"><div class="home-hero-next-race-outline w-embed"><svg width="119" height="244" viewBox="0 0 119 244" fill="none" xmlns="http://www.w3.org/2000/svg">
+</div><div data-start="hidden" overflow-clip="x" class="page-w"><main data-taxi="" class="main-w"><div data-page="home" data-taxi-view="" class="taxi-w"><div class="home-title-w"><h1 class="screen-reader">Raghav</h1><h2 class="screen-reader">Full Stack &amp; 3D Web Developer</h2></div><div data-designmode-white="" data-sticky-hero="track" data-gl-track="head" class="sticky-track home-hero"><div class="sticky-item home-hero"><section data-hero-animation-container=""  class="s home-hero"><div class="c home-hero"><div data-gl="head"  data-sticky-hero="canvas" class="gl-canvas"></div>
+<div class="hero-center-lockup" id="hero-brand-lockup" title="Raghav - AI &amp; Data Systems Engineer">
+  <div class="hero-brand-title">RAGHAV</div>
+  <div class="hero-role-rotator" id="hero-role-rotator">
+    <span class="hero-role-word is-active">AI ENGINEER</span>
+    <span class="hero-role-word">DATA ENGINEER</span>
+    <span class="hero-role-word">SYSTEMS ARCHITECT</span>
+    <span class="hero-role-word">AUTOMATION BUILDER</span>
+    <span class="hero-role-word">PROBLEM SOLVER</span>
+  </div>
+</div><div class="home-hero-next-race-w"><div class="home-hero-next-race-outline w-embed"><svg width="119" height="244" viewBox="0 0 119 244" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M118.5 6v232a5.5 5.5 0 0 1-5.5 5.5H6A5.5 5.5 0 0 1 .5 238V25A5.5 5.5 0 0 1 6 19.5h46.346c4.695 0 9.167-2 12.297-5.498l7.46-8.337A15.5 15.5 0 0 1 83.653.5H113a5.5 5.5 0 0 1 5.5 5.5Z" 
 stroke="currentColor"/>
 </svg></div><div class="home-hero-next-race-top"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Status: Open</div></div><div class="home-hero-next-race-row is-1 w-dyn-list"><div role="list" class="nr-list w-dyn-items"><div role="listitem" class="w-dyn-item"><a href="/calendar" class="home-hero-next-race-row w-inline-block"><div class="home-hero-next-race-rive-w"><div class="home-hero-next-race-rive w-embed"><!-- data-rive-circuit-hover="true"
@@ -1270,14 +1492,317 @@ stroke="currentColor"/>
         data-rive-fit="contain"  
         data-rive-circuit-hover=""
         >
-</canvas></div></div><div class="eyebrow-w gap0-25"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Full Stack</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Dev</div></div></a></div></div></div><div class="home-hero-next-race-line"></div><div  class="home-hero-next-race-row is-2"><div class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">3D Web &amp; Systems</div></div></div></div><div class="home-hero-tablet-hero-text"><div data-hero-anim="mob1" class="home-hero-tablet-text-w"><img src="./images/67e968a40345883f8ccc1b05_ln4-lando-norris-text-mobile.svg" loading="lazy" alt="Lando Norris Text" class="image"/></div><div data-hero-anim="mob2" class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines,chars" class="text-eyebrow">mclaren f1 since 2019</div></div></div><div data-home-swipe-wrap="" class="home-hero-touch-controls-w"><button title="Toggle Swipe" data-home-swipe-toggle="" class="btn-w is-touch-swipe"><div class="btn-inner is-touch-swipe"><div class="btn-icon-w is-touch-swipe"><div class="btn-rive-w is-touch-swipe is-unlocked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13.51 15.32">
+</canvas></div></div><div class="eyebrow-w gap0-25"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">AI Systems</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Engineer</div></div></a></div></div></div><div class="home-hero-next-race-line"></div><div  class="home-hero-next-race-row is-2"><div class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Data &amp; Automation</div></div></div></div><div class="home-hero-tablet-hero-text"><div data-hero-anim="mob1" class="home-hero-tablet-text-w"><img src="./images/67e968a40345883f8ccc1b05_ln4-lando-norris-text-mobile.svg" loading="lazy" alt="Lando Norris Text" class="image"/></div><div data-hero-anim="mob2" class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines,chars" class="text-eyebrow">mclaren f1 since 2019</div></div></div><div data-home-swipe-wrap="" class="home-hero-touch-controls-w"><button title="Toggle Swipe" data-home-swipe-toggle="" class="btn-w is-touch-swipe"><div class="btn-inner is-touch-swipe"><div class="btn-icon-w is-touch-swipe"><div class="btn-rive-w is-touch-swipe is-unlocked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13.51 15.32">
   <g>
     <path d="M4.9 15.32c-.37 0-.73-.07-1.07-.2s-.65-.34-.92-.61L.12 10.58a.747.747 0 0 1 .2-1.02l1.17-.8c.22-.22.52-.22.81-.13L2.27.77c0-.22.08-.4.23-.55S2.84 0 3.05 0s.39.07.54.22c.14.15.22.33.22.55v10.22s.02 1.13.02 1.55.28 1.26 1.08 1.26h4.78c.61 0 1.14-.2 1.57-.61.49-.47.73-1.15.73-1.83V7.15c0-.22.08-.4.23-.55s.34-.22.55-.22.39.07.54.22c.14.15.22.33.22.55v4.34c0 1.07-.37 1.98-1.11 2.72s-1.65 1.11-2.72 1.11H4.9Z" fill="currentColor"/>
     <path d="M5.51 7.92V3.83c0-.22.08-.4.23-.55.15-.14.34-.22.55-.22s.39.07.54.22c.14.15.22.33.22.55v4.09H5.51ZM8.73 7.92V5.11c0-.22.08-.4.23-.55s.34-.22.55-.22.39.07.54.22c.14.15.22.33.22.55v2.81H8.73Z" fill="currentColor"/>
   </g>
 </svg></div><div class="btn-rive-w is-touch-swipe is-locked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.51 8.51">
 <g><path d="M7.89 7.89.63.63M.63 7.89 7.89.63"stroke="currentColor" stroke-width="0.17rem"/>
-</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">RAGHAV // FULL STACK &amp; 3D DEVELOPER</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"></div></div></div><div data-gl="carousel" class="gl-carousel"></div></div></div></section></div><div data-nav-theme-target="dark" class="hero-nav-theme is-1"></div><div data-nav-theme-target="light" class="hero-nav-theme is-2"></div><div data-hero-rive-tracker="" class="hero-eyebrow-tracker"></div><div data-hero-rive-tracker="" class="hero-rive-tracker"></div></div><section class="s"><div class="c"><div class="impact-content-w is-home"><div class="impact-icon-w"><div style="font-family: 'Brier', sans-serif; font-size: 1.25rem; color: var(--color--lime); letter-spacing: 0.1em; padding-bottom: 0.5rem;">// CREATIVE TECH</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Full Stack &amp; 3D Creative</div></div><div data-anim-high="right, lime-off" split-text="lines" class="text-impact-lg-mona"><strong>Architecting</strong> scalable systems, crafting <strong>immersive</strong> 3D web experiences, and pushing the boundaries of modern <strong>engineering</strong> on and off the screen.</div></div></div></section><section data-gl-change-to="white, dark-green-tint-1-low" data-horizontal-section="" data-h-color-from="dark-green" data-h-color-to="white" data-gl-change-track="" data-gl-change-from="dark-green, dark-green-tint-1" class="s is-horizontal-track"><div class="c is-horiz-scroll"><div class="horizontal-pin-wrap"><div class="horizontal-pin-spacer"><div class="horizontal-pin-sticky"><div class="horizontal-track"><div class="horizontal-grid-col"><div class="horizontal-item-w is-home-1"><div class="horizontal-item-layout is-home-1"><div class="eyebrow-w c-green-off-white-2"><div split-text="lines" class="text-eyebrow">RealTime Collab // 2024</div></div><div class="horizontal-item-img-w is-home-1"><img src="./images/68302baa04b14a1ca33c0b25_ln-home-horiz-1.webp" loading="lazy" sizes="100vw" srcset="./images/68302baa04b14a1ca33c0b25_ln-home-horiz-1-p-500.webp 500w, ./images/68302baa04b14a1ca33c0b25_ln-home-horiz-1.webp 649w" alt="Lando in casual clothes walking through paddock" class="image is-horizontal-scroll"/></div></div></div><div class="horizontal-item-w is-home-2"><div class="horizontal-item-layout is-home-2"><div class="eyebrow-w c-green-off-white-2"><div split-text="lines" class="text-eyebrow">DevMetrics API // 2024</div></div><div class="horizontal-item-img-w is-home-2"><img src="./images/68302baab12220595c8223b3_ln-home-horiz-2.webp" loading="lazy" sizes="100vw" srcset="./images/68302baab12220595c8223b3_ln-home-horiz-2-p-500.webp 500w, ./images/68302baab12220595c8223b3_ln-home-horiz-2.webp 656w" alt="Lando lifting trophy in tux" class="image is-horizontal-scroll"/></div></div></div></div><div class="horizontal-grid-spacer"></div><div class="horizontal-grid-col large-img is-home1"><div class="horizontal-item-w is-text-callout callout-1"><div class="horizontal-item-layout"><div class="horizontal-item-text-layout"><div split-text="lines" class="horizontal-item-text">It doesn’t matter <span class="span-green-off-white-1">where</span> you start, it’s <span class="span-green-off-white-1">how</span> you progress from there.</div><div class="horizontal-rive-placeholder"><span style="font-family: 'Brier', sans-serif; font-size: 2rem; color: var(--color--lime); letter-spacing: 0.1em;">// RAGHAV</span></div></div></div></div><div class="horizontal-item-w is-home3"><div class="horizontal-item-layout"><div class="eyebrow-w c-green-off-white-2"><div split-text="lines" class="text-eyebrow">DataPulse Dashboard // 2024</div></div><div class="horizontal-item-img-w is-home3"><img src="./images/68302babcf12f0111d96322e_ln-home-horiz-3.webp" loading="lazy" sizes="100vw" srcset="./images/68302babcf12f0111d96322e_ln-home-horiz-3-p-500.webp 500w, ./images/68302babcf12f0111d96322e_ln-home-horiz-3-p-800.webp 800w, ./images/68302babcf12f0111d96322e_ln-home-horiz-3-p-1080.webp 1080w, ./images/68302babcf12f0111d96322e_ln-home-horiz-3.webp 1464w" alt="Lando lifting tophy" class="image is-horizontal-scroll"/></div></div></div></div><div class="horizontal-grid-spacer"></div><div class="horizontal-grid-col is-home-flip neg-margin"><div class="horizontal-item-w is-home-4 neg-margin"><div class="horizontal-item-layout"><div class="eyebrow-w c-green-off-white-2"><div split-text="lines" class="text-eyebrow">CloudDeploy CLI // 2023</div></div><div class="horizontal-item-img-w is-home-5"><img src="./images/68302baa798e2cc6e02ac38a_ln-home-horiz-4.webp" loading="lazy" sizes="100vw" srcset="./images/68302baa798e2cc6e02ac38a_ln-home-horiz-4-p-500.webp 500w, ./images/68302baa798e2cc6e02ac38a_ln-home-horiz-4.webp 529w" alt="Lando playing golf" class="image is-horizontal-scroll"/></div></div></div><div class="horizontal-item-w is-5"><div class="horizontal-item-layout is-home-5"><div class="eyebrow-w c-green-off-white-2"><div split-text="lines" class="text-eyebrow">AI Code Review Bot // 2024</div></div><div class="horizontal-item-img-w is-home-4"><img src="./images/68da85d632bfefc552a0faac_Britain-25%20(1).webp" loading="lazy" width="Auto" alt="Lando in f1 car" class="image is-horizontal-scroll"/></div><div data-hide="m" class="horizontal-item-pill-w"><div class="horizontal-item-pill"><div class="horizontal-pill-box is-side"><div class="horizontal-pill-text">30+</div></div><div class="horizontal-pill-box"><img src="./images/680cbcfdbc4bdc0ef619369f_ln-icon-crossed-flags2.svg" loading="lazy" alt="" class="horizontal-pill-icon"/></div></div></div></div></div></div><div class="horizontal-grid-spacer half"></div><div class="horizontal-grid-col"><div class="horizontal-item-w is-home-6"><div class="horizontal-item-layout"><div class="eyebrow-w c-dark-green-tint-2"><div split-text="lines" class="text-eyebrow">Experience // 5+ Years</div></div><div class="horizontal-item-img-w is-home-6"><img src="./images/68302baa14a96f3cdd2f9a95_ln-home-horiz-6.webp" loading="lazy" sizes="100vw" srcset="./images/68302baa14a96f3cdd2f9a95_ln-home-horiz-6-p-500.webp 500w, ./images/68302baa14a96f3cdd2f9a95_ln-home-horiz-6.webp 642w" alt="Lando holding dog smiling" class="image is-horizontal-scroll"/></div></div></div></div><div class="horizontal-grid-col"><div class="horizontal-item-w is-home-7"><div class="horizontal-item-layout is-home-7"><div class="eyebrow-w c-dark-green-tint-2"><div split-text="lines" class="text-eyebrow">Architecture &amp; Scale</div></div><div class="horizontal-item-img-w is-home-7"><img src="./images/68302bab3ee6e26b1f434a7d_ln-home-horiz-7.webp" loading="lazy" alt="Lando in tux" class="image is-horizontal-scroll"/></div></div></div></div><div class="horizontal-grid-spacer half"></div><div class="horizontal-grid-col"><div class="horizontal-item-w is-home-8 neg-margin"><div class="horizontal-item-layout"><div class="eyebrow-w c-dark-green-tint-2"><div split-text="lines" class="text-eyebrow">Open Source &amp; Systems</div></div><div class="horizontal-item-img-w is-home8"><img src="./images/68302baaedf821dd2e3a7c74_ln-home-horiz-8.webp" loading="lazy" sizes="100vw" srcset="./images/68302baaedf821dd2e3a7c74_ln-home-horiz-8-p-500.webp 500w, ./images/68302baaedf821dd2e3a7c74_ln-home-horiz-8-p-800.webp 800w, ./images/68302baaedf821dd2e3a7c74_ln-home-horiz-8-p-1080.webp 1080w, ./images/68302baaedf821dd2e3a7c74_ln-home-horiz-8.webp 1461w" alt="Lando taking photo out of a plane" class="image is-horizontal-scroll"/></div></div></div><div class="horizontal-item-w is-text-callout is-home-callout-2"><div class="horizontal-item-layout"><div class="horizontal-item-text-layout"><div split-text="lines" class="horizontal-item-text c-dark-green-tint-1">Obsessed with building ultra-fast systems, clean architecture, and delightful interactive experiences from concept to production.</div><div class="horizontal-rive-placeholder"><span style="font-family: 'Brier', sans-serif; font-size: 2rem; color: var(--color--green-off-white-2); letter-spacing: 0.1em;">// RAGHAV</span></div></div></div></div></div><div class="horizontal-grid-spacer"></div><div class="horizontal-grid-col neg-margin"><div class="horizontal-item-w is-home10"><div class="horizontal-item-layout is-home10"><div class="eyebrow-w c-dark-green-tint-2"><div split-text="lines" class="text-eyebrow">Performance // 99.9% Uptime</div></div><div class="horizontal-item-img-w is-home10"><img src="./images/68302babb87c5f19ec131093_ln-home-horiz-9.webp" loading="lazy" sizes="100vw" srcset="./images/68302babb87c5f19ec131093_ln-home-horiz-9-p-500.webp 500w, ./images/68302babb87c5f19ec131093_ln-home-horiz-9.webp 761w" alt="Lando lifting trophy" class="image is-horizontal-scroll"/></div></div></div><div class="horizontal-item-w is-home9 neg-margin"><div class="horizontal-item-layout"><div class="eyebrow-w c-dark-green-tint-2"><div split-text="lines" class="text-eyebrow">Modern Stack // 2026</div></div><div class="horizontal-item-img-w is-home9"><img src="./images/68302bab4f762cdbc5e93415_ln-home-horiz-10.webp" loading="lazy" sizes="100vw" srcset="./images/68302bab4f762cdbc5e93415_ln-home-horiz-10-p-500.webp 500w, ./images/68302bab4f762cdbc5e93415_ln-home-horiz-10.webp 659w" alt="Lando celebrating a win" class="image is-horizontal-scroll"/></div></div></div></div></div></div></div></div></div><div data-nav-theme-target="dark" class="sticky-track-theme-change"></div></section><div data-otot-section="" class="sticky-track is-home-otot"><div class="sticky-item"><section data-otot-top="" data-designmode-white="" class="s is-otot-home"><div class="c is-otot-home"><div class="otot-home-inner"><div class="otot-home-layout"><div class="otot-home-text-col is-1"><div class="otot-home-text-w"><h2 data-anim-high="right, dark-green-tint-1" split-text="lines" class="text-impact-reg-brier">LET'S<br/></h2><h2 data-anim-high="right, dark-green-tint-1" split-text="lines" class="text-impact-reg-mona line-increase">CONNECT</h2></div><div class="otot-home-p-w"><p split-text="lines" data-anim-high="right, dark-green-tint-1, 200" class="text-body-reg-mona">Available for <strong>full-stack engineering</strong>, high-impact contract roles, and immersive 3D web applications.</p></div><div class="btn-auto-top"><a title="Send Email" data-btn-rive-rotate="true" data-btn-rive-hover="" href="mailto:hello@raghav.dev" class="btn-w icon-only w-inline-block"><div class="btn-inner"><div class="btn-icon-w"><div class="btn-rive-w is-large w-embed"><canvas data-rive-object
+</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">RAGHAV // AI &amp; DATA SYSTEMS ENGINEER</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"></div></div></div><div data-gl="carousel" class="gl-carousel"></div></div></div></section></div><div data-nav-theme-target="dark" class="hero-nav-theme is-1"></div><div data-nav-theme-target="light" class="hero-nav-theme is-2"></div><div data-hero-rive-tracker="" class="hero-eyebrow-tracker"></div><div data-hero-rive-tracker="" class="hero-rive-tracker"></div></div><section class="s"><div class="c"><div class="impact-content-w is-home"><div class="impact-icon-w"><div style="font-family: 'Brier', sans-serif; font-size: 1.25rem; color: var(--color--lime); letter-spacing: 0.1em; padding-bottom: 0.5rem;">// ABOUT ME</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">AI &amp; Systems Engineer</div></div><div data-anim-high="right, lime-off" split-text="lines" class="text-impact-lg-mona"><strong>Engineering</strong> intelligent systems, building high-throughput <strong>automation</strong> pipelines, and solving complex problems with pragmatic <strong>AI</strong> architectures.</div><div style="margin-top: 2rem; max-width: 780px;"><p style="font-family: 'MonaSans', sans-serif; font-size: 1.25rem; line-height: 1.65; color: rgba(255, 255, 255, 0.82); font-weight: 400;">I’m a builder driven by solving real friction. Rather than building for theory, I engineer solutions for immediate impact—whether that means automating intricate desktop workflows, orchestrating sub-second vector retrieval across massive datasets, or crafting ultra-lean serverless platforms with zero overhead. Every system I write is focused on speed, resilience, and clean, reliable execution.</p></div></div></div></section><section data-gl-change-to="white, dark-green-tint-1-low" data-horizontal-section="" data-h-color-from="dark-green" data-h-color-to="white" data-gl-change-track="" data-gl-change-from="dark-green, dark-green-tint-1" class="s is-horizontal-track"><div class="c is-horiz-scroll"><div class="horizontal-pin-wrap"><div class="horizontal-pin-spacer"><div class="horizontal-pin-sticky"><div class="horizontal-track">
+  <!-- Track Heading Banner -->
+  <div class="horizontal-grid-col" style="min-width: 320px; display: flex; flex-direction: column; justify-content: center; padding: 0 2rem;">
+    <div style="font-family: 'Brier', sans-serif; font-size: 1.25rem; color: var(--color--lime); letter-spacing: 0.1em; margin-bottom: 0.5rem;">// FEATURED SYSTEMS</div>
+    <h3 style="font-family: 'Brier', 'MonaSans', sans-serif; font-size: 2.8rem; font-weight: 900; line-height: 1; text-transform: uppercase; color: #ffffff; letter-spacing: -0.03em;">
+      MY ACHIEVEMENTS &amp;<br/><span style="color: var(--color--lime);">ENGINEERED SYSTEMS</span>
+    </h3>
+    <p style="font-family: 'MonaSans', sans-serif; font-size: 0.95rem; line-height: 1.5; color: rgba(255,255,255,0.7); margin-top: 1rem;">
+      High-throughput crawlers, sub-second RAG engines, serverless edge systems, and hackathon wins.
+    </p>
+  </div>
+
+  <div class="horizontal-grid-spacer half"></div>
+
+  <!-- Item 1: National Hackathon Win (Bizence) -->
+  <div class="horizontal-grid-col">
+    <div class="horizontal-item-w is-home-1">
+      <div class="horizontal-item-layout is-home-1">
+        <div class="eyebrow-w c-green-off-white-2">
+          <div split-text="lines" class="text-eyebrow">ACHIEVEMENT // 1ST PLACE WINNER</div>
+        </div>
+        <div class="horizontal-item-img-w is-home-1">
+          <img src="./images/projects/hackathon_bizence.webp" loading="lazy" alt="1st Place National Hackathon Winner" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">1ST PLACE WINNER</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">2024</span>
+            </div>
+            <div class="modal-heading">Bizence National Hackathon</div>
+            <ul class="modal-bullets">
+              <li>Awarded 1st Place out of 100+ national teams in a high-intensity 24-hour sprint.</li>
+              <li>Architected and shipped an end-to-end automated business analytics prototype.</li>
+              <li>Recognized by industry leaders for technical execution and solving immediate business pain points.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">FastAPI</span>
+              <span class="modal-tag">Python</span>
+              <span class="modal-tag">Automation</span>
+              <span class="modal-tag">Data Engine</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=Bizence%20Hackathon" class="modal-explore-btn">EXPLORE ACHIEVEMENT &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2: WhoMoved Intelligence Platform -->
+    <div class="horizontal-item-w is-home-2">
+      <div class="horizontal-item-layout is-home-2">
+        <div class="eyebrow-w c-green-off-white-2">
+          <div split-text="lines" class="text-eyebrow">AUTONOMOUS SCRAPER // 2025</div>
+        </div>
+        <div class="horizontal-item-img-w is-home-2">
+          <img src="./images/projects/whomoved_scraper.webp" loading="lazy" alt="WhoMoved Visual Scraping & Intelligence" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">ACTIVE PRODUCTION</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">AWS EC2</span>
+            </div>
+            <div class="modal-heading">WhoMoved Vision Crawler</div>
+            <ul class="modal-bullets">
+              <li>OS-level desktop bot using PyAutoGUI &amp; OpenCV visual template matching to bypass anti-bot detection.</li>
+              <li>Real-time automated profile parsing feeding Gemini Flash API with strict JSON schema outputs.</li>
+              <li>Engineered 24/7 background daemon pipeline running reliably on AWS EC2.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">PyAutoGUI</span>
+              <span class="modal-tag">OpenCV</span>
+              <span class="modal-tag">Gemini Flash</span>
+              <span class="modal-tag">AWS EC2</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=WhoMoved%20Platform" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizontal-grid-spacer"></div>
+
+  <!-- Callout 1 & Item 3: VendorSpike RAG -->
+  <div class="horizontal-grid-col large-img is-home1">
+    <div class="horizontal-item-w is-text-callout callout-1">
+      <div class="horizontal-item-layout">
+        <div class="horizontal-item-text-layout">
+          <div split-text="lines" class="horizontal-item-text">It doesn’t matter <span class="span-green-off-white-1">where</span> you start, it’s <span class="span-green-off-white-1">how fast</span> you learn and what you build that counts.</div>
+          <div class="horizontal-rive-placeholder"><span style="font-family: 'Brier', sans-serif; font-size: 2rem; color: var(--color--lime); letter-spacing: 0.1em;">// RAGHAV</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 3: VendorSpike Dual-Retrieval RAG Engine -->
+    <div class="horizontal-item-w is-home3">
+      <div class="horizontal-item-layout">
+        <div class="eyebrow-w c-green-off-white-2">
+          <div split-text="lines" class="text-eyebrow">ENTERPRISE SAAS // 2025</div>
+        </div>
+        <div class="horizontal-item-img-w is-home3">
+          <img src="./images/projects/vendorspike_rag.webp" loading="lazy" alt="VendorSpike Dual-Retrieval RAG Engine" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">&lt;250MS LATENCY</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">1M+ VECTORS</span>
+            </div>
+            <div class="modal-heading">VendorSpike Enterprise RAG</div>
+            <ul class="modal-bullets">
+              <li>Sub-250ms query latency across 1M+ embeddings utilizing pgvector with HNSW indexing.</li>
+              <li>Multi-tenant SaaS isolation implemented through strict PostgreSQL Row-Level Security (RLS).</li>
+              <li>Dual-retrieval pipeline combining dense semantic search with BM25 lexical re-ranking.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">FastAPI</span>
+              <span class="modal-tag">pgvector</span>
+              <span class="modal-tag">HNSW</span>
+              <span class="modal-tag">PostgreSQL RLS</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=VendorSpike%20RAG" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizontal-grid-spacer"></div>
+
+  <!-- Item 4 & Item 5: Serverless Ticketing & LiteLLM Gateway -->
+  <div class="horizontal-grid-col is-home-flip neg-margin">
+    <!-- Item 4: Serverless Ticketing -->
+    <div class="horizontal-item-w is-home-4 neg-margin">
+      <div class="horizontal-item-layout">
+        <div class="eyebrow-w c-green-off-white-2">
+          <div split-text="lines" class="text-eyebrow">EDGE COMPUTING // 2024</div>
+        </div>
+        <div class="horizontal-item-img-w is-home-5">
+          <img src="./images/projects/serverless_tickets.webp" loading="lazy" alt="Zero-Egress Serverless Ticketing" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">$0 EGRESS</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">&lt;50MS VALIDATION</span>
+            </div>
+            <div class="modal-heading">Serverless Edge Ticketing</div>
+            <ul class="modal-bullets">
+              <li>Edge-native admission API deployed across Cloudflare Workers delivering sub-50ms check-in validation.</li>
+              <li>Client-side in-browser QR generation and multi-ticket ZIP compression yielding $0 egress cloud cost.</li>
+              <li>Built to handle massive concurrent traffic spikes for live event access control without servers.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">Cloudflare Workers</span>
+              <span class="modal-tag">KV Storage</span>
+              <span class="modal-tag">Web Crypto</span>
+              <span class="modal-tag">Zero Egress</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=Serverless%20Ticketing" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 5: LiteLLM Enterprise Gateway -->
+    <div class="horizontal-item-w is-5">
+      <div class="horizontal-item-layout is-home-5">
+        <div class="eyebrow-w c-green-off-white-2">
+          <div split-text="lines" class="text-eyebrow">AI INFRASTRUCTURE // 2025</div>
+        </div>
+        <div class="horizontal-item-img-w is-home-4">
+          <img src="./images/projects/litellm_gateway.webp" loading="lazy" alt="Unified LLM Gateway & Smart Cost Router" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">HIGH AVAILABILITY</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">MULTI-MODEL</span>
+            </div>
+            <div class="modal-heading">LiteLLM Unified Gateway</div>
+            <ul class="modal-bullets">
+              <li>Centralized LLM routing engine balancing traffic across OpenAI, Anthropic, and DeepSeek.</li>
+              <li>Automated failover, token-level cost accounting, and rate-limit mitigation per tenant.</li>
+              <li>Reduced model API expenditures by over 40% using dynamic cost-based model routing.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">LiteLLM</span>
+              <span class="modal-tag">Redis</span>
+              <span class="modal-tag">FastAPI</span>
+              <span class="modal-tag">Cost Analytics</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=LiteLLM%20Gateway" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizontal-grid-spacer half"></div>
+
+  <!-- Item 6: B2B RL Lead Pipeline -->
+  <div class="horizontal-grid-col">
+    <div class="horizontal-item-w is-home-6">
+      <div class="horizontal-item-layout">
+        <div class="eyebrow-w c-dark-green-tint-2">
+          <div split-text="lines" class="text-eyebrow">REINFORCEMENT LEARNING // 2024</div>
+        </div>
+        <div class="horizontal-item-img-w is-home-6">
+          <img src="./images/projects/b2b_rl_pipeline.webp" loading="lazy" alt="Adaptive B2B Reinforcement Learning Pipeline" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">RL BANDIT</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">3X CONVERSION</span>
+            </div>
+            <div class="modal-heading">B2B RL Lead Engine</div>
+            <ul class="modal-bullets">
+              <li>Multi-threaded Google Maps and web scraping pipeline evaluating real-time Digital Maturity scores.</li>
+              <li>Hybrid Bayesian / Thompson Sampling bandit algorithm dynamically prioritizing highest-yield leads.</li>
+              <li>Automated outreach workflow resulting in 3x higher response conversion rate over static lists.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">Python</span>
+              <span class="modal-tag">Thompson Sampling</span>
+              <span class="modal-tag">Scrapy</span>
+              <span class="modal-tag">RL Bandit</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=B2B%20RL%20Pipeline" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizontal-grid-spacer half"></div>
+
+  <!-- Item 7: Snowflake Big Data Sentiment Engine & Callout 2 -->
+  <div class="horizontal-grid-col">
+    <div class="horizontal-item-w is-home-7">
+      <div class="horizontal-item-layout is-home-7">
+        <div class="eyebrow-w c-dark-green-tint-2">
+          <div split-text="lines" class="text-eyebrow">DATA LAKEHOUSE // 2024</div>
+        </div>
+        <div class="horizontal-item-img-w is-home-7">
+          <img src="./images/projects/snowflake_bigdata.webp" loading="lazy" alt="5GB Distributed Review Analytics Engine" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">5GB DATA LAKE</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">SNOWFLAKE</span>
+            </div>
+            <div class="modal-heading">Distributed Analytics Engine</div>
+            <ul class="modal-bullets">
+              <li>End-to-end data lakehouse pipeline ingesting 5GB+ Yelp Academic Dataset via AWS S3.</li>
+              <li>Snowflake distributed staging and analytical transformations leveraging custom Python UDFs.</li>
+              <li>Sentiment classification and trend telemetry computed across millions of user reviews in seconds.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">Snowflake</span>
+              <span class="modal-tag">AWS S3</span>
+              <span class="modal-tag">Python UDFs</span>
+              <span class="modal-tag">SQL Warehouse</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=Snowflake%20Engine" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="horizontal-item-w is-text-callout is-home-callout-2" style="margin-top: 1.5rem;">
+      <div class="horizontal-item-layout">
+        <div class="horizontal-item-text-layout">
+          <div split-text="lines" class="horizontal-item-text c-dark-green-tint-1">Obsessed with building high-throughput pipelines, resilient architecture, and zero-overhead systems from concept to production.</div>
+          <div class="horizontal-rive-placeholder"><span style="font-family: 'Brier', sans-serif; font-size: 2rem; color: var(--color--green-off-white-2); letter-spacing: 0.1em;">// RAGHAV</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="horizontal-grid-spacer half"></div>
+
+  <!-- Item 8: Telegram Smart Finance Assistant -->
+  <div class="horizontal-grid-col">
+    <div class="horizontal-item-w is-home10">
+      <div class="horizontal-item-layout is-home10">
+        <div class="eyebrow-w c-dark-green-tint-2">
+          <div split-text="lines" class="text-eyebrow">CONVERSATIONAL AI // 2024</div>
+        </div>
+        <div class="horizontal-item-img-w is-home10">
+          <img src="./images/projects/finance_assistant.webp" loading="lazy" alt="Telegram Smart Finance Assistant" class="image is-horizontal-scroll"/>
+          <div class="project-hover-modal">
+            <div class="modal-top-row">
+              <span class="modal-status-badge">DEPLOYED ON RENDER</span>
+              <span style="color: rgba(255,255,255,0.5); font-size: 0.75rem;">TELEGRAM BOT</span>
+            </div>
+            <div class="modal-heading">Smart Finance Assistant</div>
+            <ul class="modal-bullets">
+              <li>Conversational Telegram bot parsing unstructured natural-language expense and income entries.</li>
+              <li>Automated semantic categorization, recurring subscription audits, and budget health alerts.</li>
+              <li>Cloud-hosted on Render with sqlite/PostgreSQL persistence and interactive analytics charts.</li>
+            </ul>
+            <div class="modal-tags">
+              <span class="modal-tag">Python</span>
+              <span class="modal-tag">Telegram API</span>
+              <span class="modal-tag">Render</span>
+              <span class="modal-tag">Data Analytics</span>
+            </div>
+            <a href="mailto:hello@raghav.dev?subject=Finance%20Assistant" class="modal-explore-btn">EXPLORE SYSTEM &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></div></div></div><div data-nav-theme-target="dark" class="sticky-track-theme-change"></div></section><div data-otot-section="" class="sticky-track is-home-otot"><div class="sticky-item"><section data-otot-top="" data-designmode-white="" class="s is-otot-home"><div class="c is-otot-home"><div class="otot-home-inner"><div class="otot-home-layout"><div class="otot-home-text-col is-1"><div class="otot-home-text-w"><h2 data-anim-high="right, dark-green-tint-1" split-text="lines" class="text-impact-reg-brier">LET'S<br/></h2><h2 data-anim-high="right, dark-green-tint-1" split-text="lines" class="text-impact-reg-mona line-increase">CONNECT</h2></div><div class="otot-home-p-w"><p split-text="lines" data-anim-high="right, dark-green-tint-1, 200" class="text-body-reg-mona">Available for <strong>AI engineering</strong>, high-throughput data systems, and pragmatic intelligence platforms.</p></div><div class="btn-auto-top"><a title="Send Email" data-btn-rive-rotate="true" data-btn-rive-hover="" href="mailto:hello@raghav.dev" class="btn-w icon-only w-inline-block"><div class="btn-inner"><div class="btn-icon-w"><div class="btn-rive-w is-large w-embed"><canvas data-rive-object
         data-rive-file="btn-ui"
         data-rive-artboard="arrow"
         data-rive-state-machine="arrow" 
@@ -1339,5 +1864,84 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
+
+<!-- Raghav Portfolio Interactive Logic -->
+<script>
+(function() {
+  // 1. Kinetic Role Rotator
+  const words = document.querySelectorAll('#hero-role-rotator .hero-role-word');
+  if (words.length > 0) {
+    let currentIndex = 0;
+    setInterval(() => {
+      words[currentIndex].classList.remove('is-active');
+      words[currentIndex].classList.add('is-prev');
+      
+      const prevIndex = currentIndex;
+      currentIndex = (currentIndex + 1) % words.length;
+      
+      words[currentIndex].classList.remove('is-prev');
+      words[currentIndex].classList.add('is-active');
+      
+      setTimeout(() => {
+        words[prevIndex].classList.remove('is-prev');
+      }, 500);
+    }, 2400);
+  }
+
+  // 2. Scroll-Linked Brand Morph (Centered Hero <-> Top Navbar)
+  function handleScrollMorph() {
+    const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    if (scrollY > 90) {
+      document.body.classList.remove('at-hero-top');
+      document.body.classList.add('scrolled-past-hero');
+    } else {
+      document.body.classList.add('at-hero-top');
+      document.body.classList.remove('scrolled-past-hero');
+    }
+  }
+
+  window.addEventListener('scroll', handleScrollMorph, { passive: true });
+  handleScrollMorph();
+
+  // 3. Click-to-Top Handlers
+  function scrollToHero(e) {
+    if (e) e.preventDefault();
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+      window.lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  const navBrandLink = document.querySelector('.nav-brand-link');
+  if (navBrandLink) {
+    navBrandLink.addEventListener('click', scrollToHero);
+  }
+
+  const heroBrandLockup = document.getElementById('hero-brand-lockup');
+  if (heroBrandLockup) {
+    heroBrandLockup.addEventListener('click', scrollToHero);
+  }
+
+  // 4. Modal Explore Buttons Smooth Scroll to Contact
+  document.querySelectorAll('.modal-explore-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href) || document.querySelector('[data-otot-section]');
+        if (target) {
+          if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+            window.lenis.scrollTo(target, { duration: 1.2 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
