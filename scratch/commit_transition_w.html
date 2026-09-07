@@ -1,0 +1,34 @@
+<div class="transition-w">
+  <div class="transition-rive w-embed" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;">
+    <canvas data-rive-primary style="display: none;"></canvas>
+    <div class="dev-loader-hub" style="position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+      <svg class="dev-spin-ring" width="120" height="120" viewBox="0 0 120 120" style="position: absolute; animation: devSpin 3s linear infinite;">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(210, 255, 0, 0.2)" stroke-width="2" />
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#D2FF00" stroke-width="3" stroke-dasharray="80 260" stroke-linecap="round" />
+      </svg>
+      <svg class="dev-spin-inner" width="80" height="80" viewBox="0 0 80 80" style="position: absolute; animation: devSpinRev 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;">
+        <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+        <circle cx="40" cy="40" r="34" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="40 180" stroke-linecap="round" />
+      </svg>
+      <div style="font-family: 'MonaSans', monospace; font-size: 0.75rem; font-weight: 700; color: #D2FF00; letter-spacing: 0.15em; text-transform: uppercase;">DEV</div>
+    </div>
+    <div style="font-family: 'MonaSans', monospace; font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: #FFFFFF; opacity: 0.9;">
+      COMPILING DEV ENVIRONMENT<span class="dev-blink">...</span>
+    </div>
+    <style>
+      @keyframes devSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes devSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes devBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+      .dev-blink { animation: devBlink 1.2s infinite; }
+    </style>
+  </div>
+  <div class="transition-btn">
+    <a data-btn-rive-rotate="false" data-anim="text-hover" data-btn-rive-hover="" data-theme="lime" data-wf--button-primary--variant="base" href="#" class="btn-w w-inline-block">
+      <div class="btn-inner">
+        <div class="btn-inner-text-w">
+          <div class="btn-text">LOADING DEV...</div>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

@@ -1,9 +1,9 @@
 # Temporary browser profile data
-scratch/edge_profile_test/
-scratch/edge_profile/
+scratch/edge_profile*/
 
 # Backup files
 *.backup*
+backup_preview.html
 
 # Python cache
 *.pyc
@@ -12,3 +12,6 @@ __pycache__/
 # OS files
 Thumbs.db
 .DS_Store
+
+# Editor
+.vscode/
