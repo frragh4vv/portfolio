@@ -15,3 +15,6 @@ Thumbs.db
 
 # Editor
 .vscode/
+
+# Archived unused assets
+_archive_unused_assets/
