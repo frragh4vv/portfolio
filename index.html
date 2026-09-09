@@ -1,4 +1,13 @@
-<!DOCTYPE html><!-- Last Published: Tue Aug 11 2026 19:19:21 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="landonorris.com" data-wf-page="67b5a02dc5d338960b17a7eb" data-wf-site="67b5a02dc5d338960b17a7e9" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Raghav | AI &amp; Data Systems Engineer</title>
+<!DOCTYPE html><!-- Last Published: Tue Aug 11 2026 19:19:21 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="landonorris.com" data-wf-page="67b5a02dc5d338960b17a7eb" data-wf-site="67b5a02dc5d338960b17a7e9" lang="en"><head>
+<script>
+  (function() {
+    var isMob = (window.innerWidth <= 768) || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMob && !window.location.search.includes('forceDesktop=1')) {
+      window.location.replace('mobile.html' + window.location.search + window.location.hash);
+    }
+  })();
+</script>
+<meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Raghav | AI &amp; Data Systems Engineer</title>
 <meta content="Portfolio of Raghav, AI Engineer &amp; Data Engineer building autonomous visual crawlers, sub-250ms RAG pipelines, and zero-egress serverless systems." name="description"/>
 <meta content="Raghav | AI &amp; Data Systems Engineer" property="og:title"/>
 <meta content="Portfolio of Raghav, AI Engineer &amp; Data Engineer building autonomous visual crawlers, sub-250ms RAG pipelines, and zero-egress serverless systems." property="og:description"/>
@@ -37,7 +46,7 @@
 <script defer src="https://lando.itsoffbrand.io/dev-js/lando.OFF+BRAND.js"></script>
 --> 
 <!-- Gold --> 
-<script defer src="./js/lando.OFF+BRAND.gold.js?v=1788716000"></script>
+<script defer src="./js/lando.OFF+BRAND.gold.js?v=20260910_03"></script>
 
 <!---------------------------------------------------------------->
 
@@ -83,221 +92,323 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     pointer-events: none !important;
   }
 
-  /* ==========================================================================
+    /* ==========================================================================
      COMPREHENSIVE MOBILE VIEW REFINEMENTS (max-width: 767px & 479px)
      ========================================================================== */
   @media screen and (max-width: 767px) {
-    /* 1. Hero Mobile Lockup */
-    .hero-center-lockup {
-      width: 90vw;
+    /* 1. Header & Navigation (Snug in Proper Top Right Corner, Compact Size) */
+    .nav {
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 0.75rem 0.85rem 0 0.85rem !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      position: fixed !important;
+      z-index: 120 !important;
     }
-    .hero-brand-title {
-      font-size: clamp(3rem, 12vw, 4.5rem) !important;
-      letter-spacing: -0.03em;
-    }
-    .hero-role-rotator {
-      width: 90vw;
-      height: 1.8rem;
-      margin-top: 0.85rem;
-    }
-    .hero-role-word {
-      font-size: clamp(0.78rem, 2.8vw, 0.95rem) !important;
-      letter-spacing: 0.18em;
-    }
-
-    /* 2. Section 2 (About Me) Mobile */
-    .impact-content-w.is-home {
-      padding: 3.5rem 1rem !important;
-    }
-    .text-impact-lg-mona {
-      font-size: clamp(1.5rem, 6.5vw, 2.2rem) !important;
-      line-height: 1.15 !important;
-    }
-
-    /* 3. Horizontal Track Mobile */
-    .horizontal-vertical-header-col {
-      padding: 1rem 1.25rem !important;
-    }
-    .horizontal-vertical-title {
-      font-size: clamp(1.4rem, 4vh, 2rem) !important;
-    }
-    .highlight-experience-col {
-      width: 84vw !important;
-      max-width: 20.5rem !important;
-      gap: 0.85rem !important;
-    }
-    .highlight-img-w {
-      height: 13rem !important;
-    }
-    .highlight-inline-title {
-      font-size: 1.18rem !important;
-    }
-    .highlight-inline-text {
-      font-size: 0.8rem !important;
-      line-height: 1.4 !important;
-    }
-    .highlight-experience-col.is-stagger-top {
-      margin-top: 2vh !important;
-      margin-bottom: auto !important;
-    }
-    .highlight-experience-col.is-stagger-bottom {
-      margin-top: auto !important;
-      margin-bottom: 3.5vh !important;
-    }
-    .horizontal-item-w.is-text-callout {
-      max-width: 82vw !important;
-    }
-    .horizontal-item-text {
-      font-size: 1.15rem !important;
-      line-height: 1.35 !important;
-    }
-
-    /* 4. 3D Fanned Deck Mobile */
-    #projects-deck-section {
-      padding: 4.5rem 0 6rem 0 !important;
-      overflow: hidden !important;
-    }
-    #projects-deck-section h2 {
-      font-size: clamp(1.8rem, 8vw, 2.6rem) !important;
-      padding: 0 1rem;
-    }
-    #projects-deck-section p {
-      font-size: 0.9rem !important;
-      padding: 0 1.25rem;
-    }
-    .interactive-cards-deck {
-      min-height: 31rem !important;
-      padding: 1.5rem 0 !important;
-    }
-    .deck-card {
-      width: 17rem !important;
-      height: 27rem !important;
-      border-radius: 1.25rem !important;
-    }
-    /* Tightly calibrated mobile fan fitting within 375-390px */
-    .deck-card.card-1 {
-      transform: translateX(-4.2rem) rotate(-6deg) translateY(0.8rem) !important;
-      z-index: 1;
-    }
-    .deck-card.card-2 {
-      transform: translateX(-1.4rem) rotate(-2deg) !important;
-      z-index: 2;
-    }
-    .deck-card.card-3 {
-      transform: translateX(1.4rem) rotate(2deg) !important;
-      z-index: 3;
-    }
-    .deck-card.card-4 {
-      transform: translateX(4.2rem) rotate(6deg) translateY(0.8rem) !important;
-      z-index: 4;
-    }
-    .deck-card:hover, .deck-card:active, .deck-card.is-active-mobile {
-      z-index: 30 !important;
-      transform: translateY(-2rem) rotate(0deg) !important;
-    }
-    .deck-card-media {
-      height: 145px !important;
-    }
-    .deck-card-content {
-      padding: 1rem 1.1rem !important;
-    }
-    .deck-card-title {
-      font-size: 1.1rem !important;
-    }
-    .deck-card-desc {
-      font-size: 0.78rem !important;
-      line-height: 1.38 !important;
-      margin: 0.35rem 0 0.65rem 0 !important;
-    }
-    .deck-card-stack {
-      gap: 0.25rem !important;
-      margin-bottom: 0.65rem !important;
-    }
-    .deck-card-stack span {
-      font-size: 0.6rem !important;
-      padding: 0.15rem 0.4rem !important;
-    }
-
-    /* 5. Section 4 (Contact) Mobile */
-    .otot-home-inner {
-      padding: 3rem 1rem !important;
-    }
-    .otot-home-layout {
-      flex-direction: column !important;
-      gap: 2.75rem !important;
-      text-align: left !important;
-    }
-    .otot-home-text-col {
-      width: 100% !important;
-    }
-    .text-impact-reg-brier, .text-impact-reg-mona {
-      font-size: clamp(2.2rem, 9.5vw, 3.4rem) !important;
-      line-height: 0.95 !important;
-    }
-    .contact-links-layout {
-      margin-left: 0 !important;
-      gap: 0.65rem !important;
-      margin-top: 1rem !important;
-    }
-  }
-
-  @media screen and (max-width: 479px) {
-    .hero-brand-title {
-      font-size: 2.8rem !important;
-    }
-    .deck-card {
-      width: 15.8rem !important;
-      height: 25.5rem !important;
-    }
-    .deck-card.card-1 {
-      transform: translateX(-3.6rem) rotate(-6deg) translateY(0.7rem) !important;
-    }
-    .deck-card.card-2 {
-      transform: translateX(-1.2rem) rotate(-2deg) !important;
-    }
-    .deck-card.card-3 {
-      transform: translateX(1.2rem) rotate(2deg) !important;
-    }
-    .deck-card.card-4 {
-      transform: translateX(3.6rem) rotate(6deg) translateY(0.7rem) !important;
-    }
-  }
-
-
-  /* Hide stray marquee overlay and floating elements on mobile */
-  @media screen and (max-width: 767px) {
     .nav-inner {
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
       width: 100% !important;
+      height: auto !important;
+    }
+    .nav-brand-link {
+      display: flex !important;
+      align-items: center !important;
+      height: 32px !important;
+      width: auto !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
     .btn-layout.is-nav {
       width: auto !important;
       margin-left: auto !important;
       justify-content: flex-end !important;
     }
-    .home-hero-touch-controls-w, .btn-w.is-touch-swipe {
+    .btn-w.is-nav {
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 0.38rem 0.75rem !important;
+      font-size: 0.75rem !important;
+      border-radius: 9999px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    }
+    .btn-w.is-nav .btn-inner {
+      gap: 0.35rem !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    .btn-text.is-nav {
+      font-size: 0.72rem !important;
+      letter-spacing: 0.04em !important;
+      font-weight: 700 !important;
+    }
+    .btn-icon-svg.is-large {
+      width: 14px !important;
+      height: 14px !important;
+    }
+
+    /* 2. Hero Mobile Layout (Raghav Portrait Clear, Typography at Bottom) */
+    .hero-center-lockup {
+      width: auto !important;
+      top: 76% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%);
+      z-index: 125 !important;
+    }
+    .hero-brand-title {
+      font-size: clamp(2.4rem, 10vw, 3.8rem) !important;
+      letter-spacing: -0.02em !important;
+    }
+    .hero-role-rotator {
+      width: 90vw !important;
+      height: 1.8rem !important;
+      margin-top: 0.5rem !important;
+    }
+    .hero-role-word {
+      font-size: clamp(0.75rem, 3vw, 0.95rem) !important;
+      letter-spacing: 0.18em !important;
+      color: #000000 !important;
+      text-shadow: none !important;
+    }
+    .home-hero-next-race-w,
+    .home-hero-touch-controls-w,
+    .btn-w.is-touch-swipe {
       display: none !important;
     }
-  }
-  @media screen and (max-width: 767px) {
-    .marquee-adv-top-w {
+
+    /* 3. Hero Marquee (Eliminate 844px Black Dead Void) */
+    .s.home-marquee {
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
       display: none !important;
     }
-    .home-hero-touch-desc-w, .btn-rive-w.is-touch-swipe {
+
+    /* 4. Section 2 (About Me) Mobile */
+    .impact-content-w.is-home {
+      padding: 4.5rem 1.25rem 3.5rem 1.25rem !important;
+    }
+    .text-impact-lg-mona {
+      font-size: clamp(1.6rem, 6.8vw, 2.3rem) !important;
+      line-height: 1.2 !important;
+    }
+
+    /* 5. Horizontal Track Mobile (Clean Vertical Column Stack, High Contrast) */
+    .s.is-horizontal-track {
+      height: auto !important;
+      position: relative !important;
+      padding: 2rem 0 !important;
+      background: #0b0f0c !important;
+    }
+    .c.is-horiz-scroll,
+    .horizontal-pin-wrap,
+    .horizontal-pin-spacer,
+    .horizontal-pin-sticky {
+      position: relative !important;
+      height: auto !important;
+      top: auto !important;
+      display: block !important;
+    }
+    .horizontal-track {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      height: auto !important;
+      padding: 1.5rem 1.25rem 3rem 1.25rem !important;
+      gap: 2.75rem !important;
+    }
+    .horizontal-grid-spacer {
       display: none !important;
     }
-    
-    /* Section 4 (Contact) Mobile Layout & Text Visibility */
+    .horizontal-vertical-header-col {
+      writing-mode: horizontal-tb !important;
+      transform: none !important;
+      width: 100% !important;
+      height: auto !important;
+      padding: 0 0 0.5rem 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      text-align: left !important;
+    }
+    .horizontal-vertical-tag {
+      font-size: 0.9rem !important;
+      margin-bottom: 0.4rem !important;
+      color: var(--color--lime) !important;
+    }
+    .horizontal-vertical-title {
+      font-size: 2.2rem !important;
+      line-height: 1.05 !important;
+      color: #f4f5f0 !important;
+    }
+    .highlight-experience-col {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      gap: 1rem !important;
+    }
+    .highlight-experience-col.is-stagger-top,
+    .highlight-experience-col.is-stagger-bottom {
+      margin: 0 !important;
+    }
+    .highlight-card-item {
+      width: 100% !important;
+    }
+    .highlight-img-w {
+      width: 100% !important;
+      height: 180px !important;
+      border-radius: 0.85rem !important;
+      overflow: hidden !important;
+    }
+    .highlight-img-w img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+    /* Guaranteed high contrast on mobile for all cards */
+    .highlight-inline-tag {
+      font-size: 0.78rem !important;
+      color: var(--color--lime) !important;
+    }
+    .highlight-inline-title {
+      font-size: 1.35rem !important;
+      color: #f4f5f0 !important;
+      margin: 0.35rem 0 !important;
+    }
+    .highlight-inline-text {
+      font-size: 0.9rem !important;
+      line-height: 1.45 !important;
+      color: rgba(244, 245, 240, 0.85) !important;
+    }
+    .highlight-experience-col.is-theme-light .highlight-inline-title {
+      color: #f4f5f0 !important;
+    }
+    .highlight-experience-col.is-theme-light .highlight-inline-text {
+      color: rgba(244, 245, 240, 0.85) !important;
+    }
+    .highlight-inline-pills {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.4rem !important;
+      margin-top: 0.75rem !important;
+    }
+    .highlight-inline-pills span {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #f4f5f0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      font-size: 0.75rem !important;
+      padding: 0.25rem 0.65rem !important;
+      border-radius: 9999px !important;
+    }
+    .horizontal-item-w.is-text-callout {
+      max-width: 100% !important;
+      margin: 1rem 0 !important;
+    }
+    .large-img {
+      align-self: auto !important;
+      margin: 0 !important;
+    }
+    .horizontal-item-text {
+      font-size: 1.35rem !important;
+      line-height: 1.35 !important;
+      color: #f4f5f0 !important;
+    }
+
+    /* 6. Section 4: Projects Deck (Touch-Swipe Horizontal Slider) */
+    #projects-deck-section {
+      padding: 4rem 0 5rem 0 !important;
+      overflow: hidden !important;
+      background: var(--color--white, #f4f5f0) !important;
+    }
+    #projects-deck-section h2 {
+      font-size: clamp(2rem, 8.5vw, 2.8rem) !important;
+      color: var(--color--dark-green, #171f18) !important;
+      padding: 0 1.25rem;
+    }
+    #projects-deck-section p {
+      font-size: 0.95rem !important;
+      color: rgba(23, 31, 24, 0.82) !important;
+      padding: 0 1.25rem;
+      line-height: 1.5 !important;
+    }
+    .interactive-cards-deck {
+      display: flex !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 1.15rem !important;
+      padding: 1.25rem 1.25rem 2.5rem 1.25rem !important;
+      min-height: auto !important;
+      scrollbar-width: none !important;
+    }
+    .interactive-cards-deck::-webkit-scrollbar {
+      display: none;
+    }
+    .deck-card {
+      width: 82vw !important;
+      max-width: 320px !important;
+      height: auto !important;
+      min-height: 25rem !important;
+      flex-shrink: 0 !important;
+      scroll-snap-align: center !important;
+      position: relative !important;
+      transform: none !important;
+      left: auto !important;
+      top: auto !important;
+      border-radius: 1.25rem !important;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      background: #111712 !important;
+    }
+    .deck-card.card-1,
+    .deck-card.card-2,
+    .deck-card.card-3,
+    .deck-card.card-4 {
+      transform: none !important;
+      z-index: 1 !important;
+    }
+    .deck-card-media {
+      height: 155px !important;
+    }
+    .deck-card-content {
+      padding: 1.15rem !important;
+    }
+    .deck-card-title {
+      font-size: 1.18rem !important;
+      color: #f4f5f0 !important;
+    }
+    .deck-card-desc {
+      font-size: 0.85rem !important;
+      line-height: 1.4 !important;
+      color: rgba(244, 245, 240, 0.8) !important;
+      margin: 0.45rem 0 0.85rem 0 !important;
+    }
+    .deck-card-stack {
+      gap: 0.35rem !important;
+      margin-bottom: 0.85rem !important;
+    }
+    .deck-card-stack span {
+      font-size: 0.65rem !important;
+      padding: 0.2rem 0.5rem !important;
+    }
+
+    /* 7. Section 5: Contact & Let's Connect */
     .sticky-track.is-home-otot {
       height: auto !important;
       position: relative !important;
     }
     .s.is-otot-home {
       height: auto !important;
-      min-height: 100vh !important;
-      padding: 4.5rem 1.25rem !important;
+      min-height: auto !important;
+      padding: 5rem 1.25rem 6rem 1.25rem !important;
       background-color: var(--color--white, #f4f5f0) !important;
     }
     .c.is-otot-home, .otot-home-inner {
@@ -340,9 +451,15 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
       margin-left: 0 !important;
     }
     .contact-links-layout a {
-      padding: 0.5rem 1.25rem !important;
+      padding: 0.65rem 1.4rem !important;
       border: 1px solid rgba(23, 31, 24, 0.25) !important;
       background: rgba(23, 31, 24, 0.04) !important;
+    }
+  }
+
+  @media screen and (max-width: 479px) {
+    .hero-brand-title {
+      font-size: 2.8rem !important;
     }
   }
 
@@ -408,12 +525,12 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     font-size: clamp(0.95rem, 2.2vw, 1.35rem);
     font-weight: 700;
     letter-spacing: 0.25em;
-    color: #ffffff;
+    color: #000000 !important;
     opacity: 0;
     transform: translateY(100%);
     transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     white-space: nowrap;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+    text-shadow: none !important;
   }
   .hero-role-word.is-active {
     opacity: 0.95;
@@ -1802,7 +1919,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
   <div class="nav-brand w-embed" style="display:flex; align-items:center; height:100%; width: 140px; height: 40px;">
     <!-- Single Unified Morph Target Placeholder -->
   </div>
-</a><div data-nav-group="btns" class="btn-layout is-nav"><a data-theme="lime" data-anim="text-hover" href="mailto:hello@raghav.dev" class="btn-w is-nav w-inline-block">
+</a><div data-nav-group="btns" class="btn-layout is-nav"><a data-theme="lime" data-anim="text-hover" href="mailto:raghavd1211@gmail.com" class="btn-w is-nav w-inline-block">
   <div class="btn-inner">
     <div class="btn-icon-w">
       <div class="btn-icon-svg is-large w-embed">
@@ -1828,7 +1945,7 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
 </div><div class="home-hero-next-race-w"><div class="home-hero-next-race-outline w-embed"><svg width="119" height="244" viewBox="0 0 119 244" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M118.5 6v232a5.5 5.5 0 0 1-5.5 5.5H6A5.5 5.5 0 0 1 .5 238V25A5.5 5.5 0 0 1 6 19.5h46.346c4.695 0 9.167-2 12.297-5.498l7.46-8.337A15.5 15.5 0 0 1 83.653.5H113a5.5 5.5 0 0 1 5.5 5.5Z" 
 stroke="currentColor"/>
-</svg></div><div class="home-hero-next-race-top"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Status: Open</div></div><div class="home-hero-next-race-row is-1 w-dyn-list"><div role="list" class="nr-list w-dyn-items"><div role="listitem" class="w-dyn-item"><a href="/calendar" class="home-hero-next-race-row w-inline-block"><div class="home-hero-next-race-rive-w"><div class="home-hero-next-race-rive w-embed"><!-- data-rive-circuit-hover="true"
+</svg></div><div class="home-hero-next-race-top"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Status: Available</div></div><div class="home-hero-next-race-row is-1 w-dyn-list"><div role="list" class="nr-list w-dyn-items"><div role="listitem" class="w-dyn-item"><a href="/calendar" class="home-hero-next-race-row w-inline-block"><div class="home-hero-next-race-rive-w"><div class="home-hero-next-race-rive w-embed"><!-- data-rive-circuit-hover="true"
 -- looks for all [data-rive-circuit-hover-target] elements on page
 -- changes the data-rive-input-track to the value of that hovered attribute
 --> 
@@ -1842,7 +1959,7 @@ stroke="currentColor"/>
         data-rive-fit="contain"  
         data-rive-circuit-hover=""
         >
-</canvas></div></div><div class="eyebrow-w gap0-25"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">AI Systems</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Engineer</div></div></a></div></div></div><div class="home-hero-next-race-line"></div><div  class="home-hero-next-race-row is-2"><div class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Data &amp; Automation</div></div></div></div><div class="home-hero-tablet-hero-text"><div data-hero-anim="mob1" class="home-hero-tablet-text-w"><img src="./images/67e968a40345883f8ccc1b05_ln4-lando-norris-text-mobile.svg" loading="lazy" alt="Lando Norris Text" class="image"/></div><div data-hero-anim="mob2" class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines,chars" class="text-eyebrow">mclaren f1 since 2019</div></div></div><div data-home-swipe-wrap="" class="home-hero-touch-controls-w"><button title="Toggle Swipe" data-home-swipe-toggle="" class="btn-w is-touch-swipe"><div class="btn-inner is-touch-swipe"><div class="btn-icon-w is-touch-swipe"><div class="btn-rive-w is-touch-swipe is-unlocked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13.51 15.32">
+</canvas></div></div><div class="eyebrow-w gap0-25"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">AI Systems</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Engineer</div></div></a></div></div></div><div class="home-hero-next-race-line"></div><div  class="home-hero-next-race-row is-2"><div class="eyebrow-w hero-next-race"><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">Data &amp; Automation</div></div></div></div><!-- Vestigial tablet text cleanly removed --><div data-home-swipe-wrap="" class="home-hero-touch-controls-w"><button title="Toggle Swipe" data-home-swipe-toggle="" class="btn-w is-touch-swipe"><div class="btn-inner is-touch-swipe"><div class="btn-icon-w is-touch-swipe"><div class="btn-rive-w is-touch-swipe is-unlocked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13.51 15.32">
   <g>
     <path d="M4.9 15.32c-.37 0-.73-.07-1.07-.2s-.65-.34-.92-.61L.12 10.58a.747.747 0 0 1 .2-1.02l1.17-.8c.22-.22.52-.22.81-.13L2.27.77c0-.22.08-.4.23-.55S2.84 0 3.05 0s.39.07.54.22c.14.15.22.33.22.55v10.22s.02 1.13.02 1.55.28 1.26 1.08 1.26h4.78c.61 0 1.14-.2 1.57-.61.49-.47.73-1.15.73-1.83V7.15c0-.22.08-.4.23-.55s.34-.22.55-.22.39.07.54.22c.14.15.22.33.22.55v4.34c0 1.07-.37 1.98-1.11 2.72s-1.65 1.11-2.72 1.11H4.9Z" fill="currentColor"/>
     <path d="M5.51 7.92V3.83c0-.22.08-.4.23-.55.15-.14.34-.22.55-.22s.39.07.54.22c.14.15.22.33.22.55v4.09H5.51ZM8.73 7.92V5.11c0-.22.08-.4.23-.55s.34-.22.55-.22.39.07.54.22c.14.15.22.33.22.55v2.81H8.73Z" fill="currentColor"/>
@@ -2031,7 +2148,7 @@ stroke="currentColor"/>
               <span>pgvector</span>
               <span>HNSW</span>
             </div>
-            <a href="mailto:hello@raghav.dev?subject=VendorSpike%20RAG" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="mailto:raghavd1211@gmail.com?subject=VendorSpike%20RAG" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
           </div>
         </div>
       </div>
@@ -2055,7 +2172,7 @@ stroke="currentColor"/>
               <span>Thompson</span>
               <span>Scrapy</span>
             </div>
-            <a href="mailto:hello@raghav.dev?subject=B2B%20RL%20Engine" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="mailto:raghavd1211@gmail.com?subject=B2B%20RL%20Engine" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
           </div>
         </div>
       </div>
@@ -2079,7 +2196,7 @@ stroke="currentColor"/>
               <span>AWS S3</span>
               <span>Python UDF</span>
             </div>
-            <a href="mailto:hello@raghav.dev?subject=Snowflake%20Engine" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="mailto:raghavd1211@gmail.com?subject=Snowflake%20Engine" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
           </div>
         </div>
       </div>
@@ -2103,7 +2220,7 @@ stroke="currentColor"/>
               <span>Python</span>
               <span>Render</span>
             </div>
-            <a href="mailto:hello@raghav.dev?subject=Finance%20Bot" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="mailto:raghavd1211@gmail.com?subject=Finance%20Bot" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
           </div>
         </div>
       </div>
@@ -2118,12 +2235,12 @@ stroke="currentColor"/>
       <h2 data-anim-high="right, dark-green-tint-1" split-text="lines" class="text-impact-reg-mona line-increase">CONNECT</h2>
     </div>
     <div class="otot-home-p-w">
-      <p split-text="lines" data-anim-high="right, dark-green-tint-1, 200" class="text-body-reg-mona">Available for <strong>AI engineering</strong>, high-throughput data systems, and pragmatic intelligence platforms.</p>
+      <p split-text="lines" data-anim-high="right, dark-green-tint-1, 200" class="text-body-reg-mona">Available for <strong>freelance gigs</strong> and looking for relevant <strong>full-time work</strong> across AI engineering and scalable data systems.</p>
       <div class="contact-links-layout" style="display: flex; gap: 0.85rem; flex-wrap: wrap; margin-top: 1.5rem; margin-left: 1.15rem;">
-        <a href="mailto:hello@raghav.dev" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
+        <a href="mailto:raghavd1211@gmail.com" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
           <div class="text-clip-w"><div class="btn-text" style="font-family: 'MonaSans', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color--dark-green-tint-1); font-weight: 700;">email</div></div>
         </a>
-        <a href="https://linkedin.com/in/rraghavv" target="_blank" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
+        <a href="https://www.linkedin.com/in/rraghavv" target="_blank" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
           <div class="text-clip-w"><div class="btn-text" style="font-family: 'MonaSans', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color--dark-green-tint-1); font-weight: 700;">linkedin</div></div>
         </a>
       </div>
@@ -2142,8 +2259,8 @@ stroke="currentColor"/>
         <a href="https://github.com/frragh4vv" target="_blank" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
           <div class="text-clip-w"><div class="btn-text" style="font-family: 'MonaSans', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color--dark-green-tint-1); font-weight: 700;">github</div></div>
         </a>
-        <a href="https://instagram.com/rraghavv" target="_blank" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
-          <div class="text-clip-w"><div class="btn-text" style="font-family: 'MonaSans', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color--dark-green-tint-1); font-weight: 700;">instagram</div></div>
+        <a href="https://x.com/frragh4vv" target="_blank" class="text-link-w w-inline-block" style="padding: 0.5rem 1.35rem; border: 1px solid var(--color--dark-green-tint-2); border-radius: 9999px; text-decoration: none; transition: all 0.25s ease;">
+          <div class="text-clip-w"><div class="btn-text" style="font-family: 'MonaSans', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color--dark-green-tint-1); font-weight: 700;">x</div></div>
         </a>
       </div>
     </div>
@@ -2225,6 +2342,7 @@ window.addEventListener('DOMContentLoaded', function() {
     ticking = false;
     if (!heroLockup || !heroTitle || !navBrandLink) return;
 
+    const navRect = navBrandLink.getBoundingClientRect();
     const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
     // Slower speed: morph takes ~750px of scroll distance
     const maxScroll = Math.max(680, window.innerHeight * 0.95);
@@ -2233,26 +2351,18 @@ window.addEventListener('DOMContentLoaded', function() {
     // Smooth easeInOutCubic curve for slow, graceful start and stop
     const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 
+    const isMob = window.innerWidth <= 767;
     const startCenterX = window.innerWidth / 2;
-    const startCenterY = window.innerHeight / 2;
-
-    // Target position of nav brand link
-    const navRect = navBrandLink.getBoundingClientRect();
-    const targetCenterX = navRect.left + navRect.width / 2;
-    const targetCenterY = navRect.top + navRect.height / 2;
+    const startCenterY = isMob ? window.innerHeight * 0.76 : window.innerHeight / 2;
 
     // Scale calculation
     if (!window._heroTitleOrigHeight) {
-      window._heroTitleOrigHeight = heroTitle.offsetHeight || 120;
+      window._heroTitleOrigHeight = heroTitle.offsetHeight || (isMob ? 42 : 120);
     }
-    const targetScale = Math.max(0.24, Math.min(0.36, (navRect.height || 36) / window._heroTitleOrigHeight));
+    const targetScale = isMob
+      ? 0.60
+      : Math.max(0.24, Math.min(0.36, (navRect.height || 36) / window._heroTitleOrigHeight));
     const currentScale = 1 - (1 - targetScale) * ease;
-
-    // Interpolated translation
-    const currentX = (targetCenterX - startCenterX) * ease;
-    const currentY = (targetCenterY - startCenterY) * ease;
-
-    heroLockup.style.transform = `translate3d(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px), 0) scale(${currentScale})`;
 
     // Fade out role rotator smoothly in the first 40% of scroll
     if (roleRotator) {
@@ -2260,6 +2370,33 @@ window.addEventListener('DOMContentLoaded', function() {
       roleRotator.style.opacity = rotatorOpacity;
       roleRotator.style.transform = `translateY(${p * 25}px) scale(${Math.max(0.7, 1 - p * 0.35)})`;
       roleRotator.style.pointerEvents = rotatorOpacity < 0.1 ? 'none' : 'auto';
+      roleRotator.style.display = rotatorOpacity <= 0 ? 'none' : 'flex';
+    }
+
+    // Target position of nav brand link
+    const scaledWidth = (heroTitle.offsetWidth || 120) * targetScale;
+    const targetCenterX = isMob
+      ? (navRect.left > 0 ? navRect.left : 20) + (scaledWidth / 2)
+      : (navRect.width > 10 ? (navRect.left + navRect.width / 2) : 75);
+    const targetCenterY = isMob
+      ? (navRect.top > 0 ? navRect.top + (navRect.height / 2) : 24)
+      : (navRect.height > 10 ? (navRect.top + navRect.height / 2) : 32);
+
+    // Interpolated translation
+    const currentX = (targetCenterX - startCenterX) * ease;
+    const currentY = (targetCenterY - startCenterY) * ease;
+
+    heroLockup.style.transform = `translate3d(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px), 0) scale(${currentScale})`;
+
+    // Color adaptation: ensure crisp contrast when scrolling over light theme sections
+    const navTheme = document.querySelector('.nav')?.getAttribute('data-nav-theme');
+    const isLightSection = (navTheme === 'dark') || (scrollY >= 3400);
+    if (isLightSection && p >= 0.7) {
+      heroTitle.style.color = 'var(--color--dark-green, #171f18)';
+      heroTitle.style.textShadow = 'none';
+    } else {
+      heroTitle.style.color = 'var(--color--lime)';
+      heroTitle.style.textShadow = '0 0 35px rgba(210, 255, 0, 0.45)';
     }
   }
 

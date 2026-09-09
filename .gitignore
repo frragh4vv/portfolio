@@ -1,8 +1,8 @@
-# Temporary browser profile data
-scratch/edge_profile*/
-
-# Backup files
+# Temporary scratch scripts & profiles
+scratch/
+*.bak
 *.backup*
+*.before_*
 backup_preview.html
 
 # Python cache
