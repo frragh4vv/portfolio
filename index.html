@@ -2145,10 +2145,10 @@ stroke="currentColor"/>
   <div class="c" style="position: relative; z-index: 2;">
     <div style="text-align: center; margin-bottom: 2.5rem;">
             <div style="font-family: 'Brier', sans-serif; font-size: 1.05rem; color: var(--color--lime, #d2ff00); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 700;">// SELECT SUITE</div>
-      <h2 style="font-family: 'Brier', 'MonaSans', sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.8rem); font-weight: 900; line-height: 0.95; text-transform: uppercase; color: #f2f5ea; letter-spacing: -0.03em; margin: 0;">
+      <h2 style="font-family: 'Brier', 'MonaSans', sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.8rem); font-weight: 900; line-height: 0.95; text-transform: uppercase; color: #000; letter-spacing: -0.03em; margin: 0;">
         JACK OF ALL TRADES, <span style="color: var(--color--lime, #d2ff00); text-decoration: underline; text-decoration-color: var(--color--lime);">MASTER OF SOME</span>
       </h2>
-      <p style="font-family: 'MonaSans', sans-serif; font-size: 1.05rem; color: rgba(242, 245, 234, 0.75); max-width: 640px; margin: 1.25rem auto 0 auto; line-height: 1.55; font-weight: 500;">
+      <p style="font-family: 'MonaSans', sans-serif; font-size: 1.05rem; color: rgba(17, 23, 18, 0.72); max-width: 640px; margin: 1.25rem auto 0 auto; line-height: 1.55; font-weight: 500;">
         RAG search, event ticketing, a gym app, textile billing, a pixel-art RPG. I build what the problem needs. Hover a card for details; company and client code is described, not published.
       </p>
     </div>
@@ -2171,11 +2171,12 @@ stroke="currentColor"/>
   <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
   <button type="button" data-filter="data" aria-pressed="false">Data</button>
   <button type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+  <button type="button" data-filter="jokers" aria-pressed="false">Jokers &#9733;</button>
   <button type="button" data-filter="client" aria-pressed="false">Client work</button>
 </div>
 <script>
 (function () {
-  var ROLES = ["all", "backend", "data", "ai", "client"];
+  var ROLES = ["all", "backend", "data", "ai", "jokers", "client"];
   var deck, cards;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var busy = false, pending = null, dealt = false;
@@ -2196,10 +2197,10 @@ stroke="currentColor"/>
   function layout(role) {
     var shown = cards.filter(function (c) { var h = hits(c, role); c.classList.toggle("is-hidden", !h); return h; });
     shown.forEach(function (c, i) {
-      var off = i - (shown.length - 1) / 2;
-      c.style.setProperty("--x", off * (shown.length > 5 ? 10 : 12) + "rem");
-      c.style.setProperty("--r", off * 5 + "deg");
-      c.style.setProperty("--y", off * off * 0.5 + "rem");
+      var n = shown.length, off = i - (n - 1) / 2;
+      c.style.setProperty("--x", off * (n > 9 ? 5.8 : n > 5 ? 10 : 12) + "rem");
+      c.style.setProperty("--r", off * (n > 9 ? 2.4 : 5) + "deg");
+      c.style.setProperty("--y", off * off * (n > 9 ? 0.18 : 0.5) + "rem");
       c.style.setProperty("--z", i + 1);
       c.classList.add("is-placed");
     });
@@ -2243,6 +2244,20 @@ stroke="currentColor"/>
       }));
     }
   }
+  // flip a card face down/up: rotateY to edge-on, swap the face, rotate back
+  function face(c, down, delay) {
+    if (c.classList.contains("is-down") === down) return Promise.resolve();
+    var sl = slider(), base = fanT(c);
+    var k = function (deg) { return sl ? { rotate: "y " + deg + "deg" } : { transform: base + " rotateY(" + deg + "deg)" }; };
+    return c.animate([k(0), k(90)], { duration: 150, delay: delay || 0, easing: "cubic-bezier(.55,0,1,.45)", fill: "forwards" }).finished
+      .then(function () {
+        c.classList.toggle("is-down", down);
+        return c.animate([k(-90), k(0)], { duration: 190, easing: "cubic-bezier(0,.55,.45,1)", fill: "forwards" }).finished;
+      })
+      .catch(function () { c.classList.toggle("is-down", down); })
+      .then(function () { c.getAnimations().forEach(function (a) { a.cancel(); }); });
+  }
+  function faces(list, down, step) { return Promise.all(list.map(function (c, i) { return face(c, down, i * (step || 0)); })); }
   async function spread(shown) {
     var sl = slider();
     await done(shown.map(function (c, i) {
@@ -2256,16 +2271,22 @@ stroke="currentColor"/>
     if (busy) { pending = role; return; }
     busy = true; dealt = true;
     setUI(role);
-    if (reduce) { cards.forEach(clear); layout(role); busy = false; return; }
+    if (reduce) { cards.forEach(function (c) { clear(c); c.classList.remove("is-down"); }); layout(role); busy = false; return; }
     deck.classList.add("is-dealing");
     if (slider()) deck.scrollTo({ left: 0, behavior: "smooth" });
     var current = cards.filter(function (c) { return !c.classList.contains("is-hidden"); });
+    await faces(current, true, 25);
     await gather(current);
     await shuffle(current.slice());
     var shown = layout(role);
+    shown.forEach(function (c) { c.classList.add("is-down"); });
     stackNow(shown);
     await wait(60);
     await spread(shown);
+    await faces(shown, false, 70);
+    if (slider()) { // snap areas go stale after the translate animations: reset them and start at card one
+      deck.style.scrollSnapType = "none"; deck.scrollLeft = 0; void deck.offsetWidth; deck.style.scrollSnapType = "";
+    }
     deck.classList.remove("is-dealing");
     busy = false;
     if (pending) { var p = pending; pending = null; deal(p); }
@@ -2278,7 +2299,7 @@ stroke="currentColor"/>
     var role = ROLES.indexOf(param) > -1 ? param : "all";
     setUI(role);
     var shown = layout(role);
-    if (!reduce) stackNow(shown);
+    if (!reduce) { cards.forEach(function (c) { c.classList.add("is-down"); }); stackNow(shown); }
     document.querySelectorAll(".deck-filter button").forEach(function (b) {
       b.addEventListener("click", function () {
         deal(b.dataset.filter);
@@ -2296,12 +2317,48 @@ stroke="currentColor"/>
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
+<p class="jokers-sub"><b>J&#9733; JOKERS</b> Fun projects, side quests and things still cooking. Built because I wanted them to exist, not because anyone asked.</p>
+<style id="deck-face-style">
+  /* card corners */
+  .deck-card .card-pip { position: absolute; z-index: 6; display: flex; flex-direction: column; align-items: center; line-height: 1;
+    font-family: 'Brier', serif; color: var(--color--lime, #d2ff00); pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,0.75); }
+  .deck-card .card-pip b { font-size: 1.1rem; font-weight: 900; }
+  .deck-card .card-pip i { font-style: normal; font-size: 0.85rem; margin-top: 2px; }
+  .deck-card .card-pip.is-red { color: #ff6a5c; }
+  .deck-card .card-pip.is-tl { top: 12px; left: 14px; }
+  .deck-card .card-pip.is-br { bottom: 12px; right: 14px; transform: rotate(180deg); }
+  #projects-deck-section .deck-card .deck-card-content { padding-bottom: 2.5rem !important; }
+  /* card back (face down while shuffling) */
+  .deck-card .deck-card-back { position: absolute; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+    border-radius: inherit; pointer-events: none;
+    background: radial-gradient(circle at 50% 48%, rgba(210,255,0,0.18), transparent 55%),
+                repeating-linear-gradient(45deg, rgba(210,255,0,0.07) 0 10px, transparent 10px 20px), #0d130e;
+    box-shadow: inset 0 0 0 12px #0d130e, inset 0 0 0 13px rgba(210,255,0,0.5), inset 0 0 0 17px #0d130e, inset 0 0 0 18px rgba(210,255,0,0.2); }
+  .deck-card.is-down .deck-card-back { display: flex; }
+  .deck-card-back span { font-family: 'Brier', serif; font-size: 4.6rem; font-weight: 900; line-height: 1; color: var(--color--lime, #d2ff00);
+    text-shadow: 0 0 28px rgba(210,255,0,0.45); }
+  .deck-card-back small { font-family: 'MonaSans', monospace; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.2em; color: rgba(210,255,0,0.7); }
+  /* jokers live in the deck */
+  .deck-card.is-joker { border-color: rgba(210,255,0,0.5);
+    box-shadow: inset 0 0 0 5px #111713, inset 0 0 0 6px rgba(210,255,0,0.2), 0 22px 50px rgba(0,0,0,0.75); }
+  .deck-card.is-joker .deck-card-badge { background: var(--color--lime, #d2ff00); color: #111b12; border-color: var(--color--lime, #d2ff00); }
+  .deck-card .joker-glyph { height: 100%; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 45%, rgba(210,255,0,0.14), transparent 60%),
+                repeating-linear-gradient(45deg, rgba(210,255,0,0.05) 0 8px, transparent 8px 16px), #090d0a; }
+  .deck-card .joker-glyph span { font-size: 3.4rem; color: var(--color--lime, #d2ff00); opacity: 0.85; text-shadow: 0 0 24px rgba(210,255,0,0.45); }
+  .deck-card .deck-card-link.is-private { color: rgba(242,245,234,0.4) !important; pointer-events: none; }
+  #projects-deck-section .jokers-sub { font-family: 'MonaSans', sans-serif; font-size: 0.95rem; line-height: 1.5; color: #000 !important;
+    max-width: 600px; margin: -0.5rem auto 1rem; padding: 0 1.25rem; text-align: center; font-weight: 500; }
+  .jokers-sub b { font-family: 'Brier', serif; font-weight: 900; letter-spacing: 0.04em; margin-right: 0.35rem; }
+</style>
 <style id="deck-deal-style">
   .interactive-cards-deck.is-dealing .deck-card { pointer-events: none; }
 </style>
 <div class="interactive-cards-deck">
       <!-- Card 1: VendorSpike RAG -->
       <div class="deck-card card-1" data-tags="backend ai">
+        <div class="card-pip is-tl" aria-hidden="true"><b>A</b><i>&#9824;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>A</b><i>&#9824;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/vendorspike_rag.webp" alt="VendorSpike Enterprise RAG" />
           <div class="deck-card-badge">&lt;250MS // 1M+ VECTORS</div>
@@ -2322,10 +2379,13 @@ stroke="currentColor"/>
             <a href="mailto:raghavd1211@gmail.com?subject=Vendor%20RAG%20walkthrough" class="deck-card-link">COMPANY CODE &middot; ASK FOR A WALKTHROUGH &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
 
       <!-- Card 2: B2B RL Lead Engine -->
       <div class="deck-card card-2" data-tags="backend client">
+        <div class="card-pip is-tl is-red" aria-hidden="true"><b>K</b><i>&#9829;</i></div>
+        <div class="card-pip is-br is-red" aria-hidden="true"><b>K</b><i>&#9829;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/ss_tixdesk.webp" alt="TixDesk QR pass platform" />
           <div class="deck-card-badge">2 PAID EVENTS // &lt;50MS SCANS</div>
@@ -2346,10 +2406,13 @@ stroke="currentColor"/>
             <a href="https://tixdesk.rd6405660.workers.dev" target="_blank" class="deck-card-link">LIVE SITE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
 
       <!-- Card 3: Distributed Lakehouse -->
       <div class="deck-card card-3" data-tags="data ai">
+        <div class="card-pip is-tl is-red" aria-hidden="true"><b>Q</b><i>&#9830;</i></div>
+        <div class="card-pip is-br is-red" aria-hidden="true"><b>Q</b><i>&#9830;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/ss_renewal.webp" alt="Renewal Risk Intelligence Engine" />
           <div class="deck-card-badge">CHURN RISK // DASHBOARD</div>
@@ -2370,10 +2433,13 @@ stroke="currentColor"/>
             <a href="https://github.com/frragh4vv/BusinessIntelligence_LLM" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
 
       <!-- Card 4: Smart Finance Bot -->
       <div class="deck-card card-4" data-tags="backend data">
+        <div class="card-pip is-tl" aria-hidden="true"><b>J</b><i>&#9827;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>J</b><i>&#9827;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/ss_paisapal.webp" alt="Paisa Pal expense bot" />
           <div class="deck-card-badge">TELEGRAM BOT // LIVE</div>
@@ -2394,9 +2460,12 @@ stroke="currentColor"/>
             <a href="https://github.com/frragh4vv/expense-bot-telegram" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
       <!-- Card 5: B2B Lead Engine -->
       <div class="deck-card card-5" data-tags="data ai">
+        <div class="card-pip is-tl" aria-hidden="true"><b>10</b><i>&#9824;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>10</b><i>&#9824;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/ss_cborl.webp" alt="B2B Lead Engine" />
           <div class="deck-card-badge">BANDIT // 200-SEED SIMULATION</div>
@@ -2417,9 +2486,12 @@ stroke="currentColor"/>
             <a href="https://github.com/frragh4vv/dms_prototype" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
       <!-- Card 6: LiteLLM Gateway (client) -->
       <div class="deck-card card-6" data-tags="backend ai client">
+        <div class="card-pip is-tl is-red" aria-hidden="true"><b>9</b><i>&#9829;</i></div>
+        <div class="card-pip is-br is-red" aria-hidden="true"><b>9</b><i>&#9829;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/ss_litellm.webp" alt="LiteLLM multi-provider gateway" />
           <div class="deck-card-badge">CLIENT // MULTI-PROVIDER LLM</div>
@@ -2440,9 +2512,12 @@ stroke="currentColor"/>
             <a href="https://github.com/frragh4vv/llm-gateway-demo" target="_blank" class="deck-card-link">VIEW DEMO CODE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
       <!-- Card 7: Rollcall (gym + tuition SaaS) -->
       <div class="deck-card card-7" data-tags="backend client">
+        <div class="card-pip is-tl is-red" aria-hidden="true"><b>8</b><i>&#9830;</i></div>
+        <div class="card-pip is-br is-red" aria-hidden="true"><b>8</b><i>&#9830;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/ss_rollcall.webp" alt="Rollcall gym and tuition management" />
           <div class="deck-card-badge">MULTI-TENANT // PWA</div>
@@ -2463,9 +2538,12 @@ stroke="currentColor"/>
             <a href="https://github.com/frragh4vv/rollcall" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
       <!-- Card 8: AI Voice Receptionist -->
       <div class="deck-card card-8" data-tags="ai backend">
+        <div class="card-pip is-tl" aria-hidden="true"><b>7</b><i>&#9827;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>7</b><i>&#9827;</i></div>
         <div class="deck-card-media">
           <img loading="lazy" decoding="async" src="./images/projects/whomoved_scraper.webp" alt="AI voice receptionist" />
           <div class="deck-card-badge">EN · HI · MR // VOICE AI</div>
@@ -2486,129 +2564,91 @@ stroke="currentColor"/>
             <a href="https://github.com/frragh4vv/ai-voice-receptionist" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
+      </div>
+
+      <div class="deck-card is-joker" data-tags="jokers web">
+        <div class="card-pip is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="deck-card-media">
+          <img src="./images/projects/ss_digiworld.webp" alt="Raghav&rsquo;s Digital World screenshot" loading="lazy" decoding="async" />
+          <div class="deck-card-badge">Ongoing &middot; for fun</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">Raghav&rsquo;s Digital World</div>
+            <p class="deck-card-desc">My personal site as a 16-bit RPG: walk a pixel avatar round my room and inspect things to learn about me. Live guestbook on Workers + D1.</p>
+          </div>
+          <div>
+            <div class="deck-card-stack"><span>React</span><span>three.js</span><span>Cloudflare</span></div>
+            <a href="https://digi-world.rd6405660.workers.dev" target="_blank" rel="noopener" class="deck-card-link">PLAY IT &rarr;</a>
+          </div>
+        </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
+      </div>
+
+
+      <div class="deck-card is-joker" data-tags="jokers data">
+        <div class="card-pip is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="deck-card-media">
+          <img src="./images/projects/ss_scraper.webp" alt="gmaps-scraper screenshot" loading="lazy" decoding="async" />
+          <div class="deck-card-badge">Tool I use</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">gmaps-scraper</div>
+            <p class="deck-card-desc">Maps lead scraper: one HTTP request per search instead of a browser, an adaptive grid over any city from OpenStreetMap, and a local web UI.</p>
+          </div>
+          <div>
+            <div class="deck-card-stack"><span>Python</span><span>Botasaurus</span><span>OSM</span></div>
+            <span class="deck-card-link is-private">PRIVATE REPO</span>
+          </div>
+        </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
+      </div>
+
+      <div class="deck-card is-joker" data-tags="jokers data ai">
+        <div class="card-pip is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="deck-card-media">
+          <div class="joker-glyph" aria-hidden="true"><span>&#9733;</span></div>
+          <div class="deck-card-badge">Ongoing research</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">Maps Lead Discovery</div>
+            <p class="deck-card-desc">With a fixed budget of paid maps API requests, which search policy finds the most target businesses? Learning policies vs a grid sweep, by offline replay.</p>
+          </div>
+          <div>
+            <div class="deck-card-stack"><span>Python</span><span>Bandits</span><span>Replay eval</span></div>
+            <span class="deck-card-link is-private">PRIVATE REPO</span>
+          </div>
+        </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
+      </div>
+
+      <div class="deck-card is-joker" data-tags="jokers ai backend">
+        <div class="card-pip is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="card-pip is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+        <div class="deck-card-media">
+          <div class="joker-glyph" aria-hidden="true"><span>&#9733;</span></div>
+          <div class="deck-card-badge">Tinkering</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">Mindful</div>
+            <p class="deck-card-desc">Focus and time-tracking desktop app: log time in plain English through an LLM, tray reminders, and an Expo mobile companion.</p>
+          </div>
+          <div>
+            <div class="deck-card-stack"><span>Flask</span><span>PyWebView</span><span>Expo</span></div>
+            <span class="deck-card-link is-private">PRIVATE REPO</span>
+          </div>
+        </div>
+        <div class="deck-card-back" aria-hidden="true"><span>RD</span><small>&#9733; SELECT SUITE &#9733;</small></div>
       </div>
     </div>
-<div class="suite-rest jokers">
-  <div class="jokers-head">
-    <div class="jokers-eyebrow">// JOKERS IN THE DECK</div>
-    <p class="jokers-sub">Fun projects, side quests and things still cooking. Built because I wanted them to exist, not because anyone asked.</p>
-  </div>
-  <div class="suite-grid jokers-grid">
-    <article class="suite-item joker" data-tags="web" style="--tilt:-2deg">
-      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-art"><img src="./images/projects/ss_digiworld.webp" alt="Raghav&rsquo;s Digital World screenshot" loading="lazy" decoding="async" /></div>
-      <div class="joker-body">
-        <div class="joker-status">Ongoing &middot; for fun</div>
-        <h3 class="joker-title">Raghav&rsquo;s Digital World</h3>
-        <p class="joker-desc">My personal site as a 16-bit RPG: walk a pixel avatar round my room and inspect things to learn about me. Live guestbook on Workers + D1.</p>
-        <div class="deck-card-stack"><span>React</span><span>three.js</span><span>Cloudflare</span></div>
-        <a href="https://digi-world.rd6405660.workers.dev" target="_blank" rel="noopener" class="deck-card-link">PLAY IT &rarr;</a>
-      </div>
-    </article>
-    <article class="suite-item joker" data-tags="backend client ai" style="--tilt:1.5deg">
-      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-art"><img src="./images/projects/ss_textile.webp" alt="Textile Ops v2 screenshot" loading="lazy" decoding="async" /></div>
-      <div class="joker-body">
-        <div class="joker-status">Side quest &middot; family shop</div>
-        <h3 class="joker-title">Textile Ops v2</h3>
-        <p class="joker-desc">Billing and stock for a textile shop, in Hindi or English: GST bills, FIFO payment clearing, and a Telegram bot that reads dyer challan photos with Workers AI.</p>
-        <div class="deck-card-stack"><span>Workers</span><span>D1</span><span>React</span><span>Workers AI</span></div>
-        <span class="joker-private">PRIVATE REPO</span>
-      </div>
-    </article>
-    <article class="suite-item joker" data-tags="data" style="--tilt:-1deg">
-      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-art"><img src="./images/projects/ss_scraper.webp" alt="gmaps-scraper screenshot" loading="lazy" decoding="async" /></div>
-      <div class="joker-body">
-        <div class="joker-status">Tool I use</div>
-        <h3 class="joker-title">gmaps-scraper</h3>
-        <p class="joker-desc">Maps lead scraper: one HTTP request per search instead of a browser, an adaptive grid over any city from OpenStreetMap, and a local web UI.</p>
-        <div class="deck-card-stack"><span>Python</span><span>Botasaurus</span><span>OSM</span></div>
-        <span class="joker-private">PRIVATE REPO</span>
-      </div>
-    </article>
-    <article class="suite-item joker" data-tags="ai data" style="--tilt:2deg">
-      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-art is-glyph" aria-hidden="true"><span>&#9733;</span></div>
-      <div class="joker-body">
-        <div class="joker-status">Ongoing &middot; my job hunt</div>
-        <h3 class="joker-title">Job Autopilot</h3>
-        <p class="joker-desc">Pulls entry-level jobs from Greenhouse, Lever and Ashby boards, scores them against my resumes, and has Claude fill the forms. I review and press submit.</p>
-        <div class="deck-card-stack"><span>Python</span><span>Claude</span><span>IMAP</span></div>
-        <span class="joker-private">PRIVATE REPO</span>
-      </div>
-    </article>
-    <article class="suite-item joker" data-tags="data ai" style="--tilt:-1.5deg">
-      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-art is-glyph" aria-hidden="true"><span>&#9733;</span></div>
-      <div class="joker-body">
-        <div class="joker-status">Ongoing research</div>
-        <h3 class="joker-title">Maps Lead Discovery</h3>
-        <p class="joker-desc">With a fixed budget of paid maps API requests, which search policy finds the most target businesses? Learning policies vs a grid sweep, by offline replay.</p>
-        <div class="deck-card-stack"><span>Python</span><span>Bandits</span><span>Replay eval</span></div>
-        <span class="joker-private">PRIVATE REPO</span>
-      </div>
-    </article>
-    <article class="suite-item joker" data-tags="ai backend" style="--tilt:1deg">
-      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
-      <div class="joker-art is-glyph" aria-hidden="true"><span>&#9733;</span></div>
-      <div class="joker-body">
-        <div class="joker-status">Tinkering</div>
-        <h3 class="joker-title">Mindful</h3>
-        <p class="joker-desc">Focus and time-tracking desktop app: log time in plain English through an LLM, tray reminders, and an Expo mobile companion.</p>
-        <div class="deck-card-stack"><span>Flask</span><span>PyWebView</span><span>Expo</span></div>
-        <span class="joker-private">PRIVATE REPO</span>
-      </div>
-    </article>
-  </div>
-</div>
-<style id="suite-rest-style">
-  .suite-rest.jokers { max-width: 1180px; margin: 9rem auto 0; padding: 0 1.25rem; position: relative; z-index: 2; }
-  .jokers-head { text-align: center; margin-bottom: 2.5rem; }
-  .jokers-eyebrow { font-family: 'Brier', sans-serif; font-size: 1.05rem; letter-spacing: 0.2em; color: var(--color--lime, #d2ff00); font-weight: 700; }
-  #projects-deck-section .jokers-sub { font-family: 'MonaSans', sans-serif; font-size: 1rem; line-height: 1.55; color: rgba(242,245,234,0.7) !important; max-width: 560px; margin: 0.75rem auto 0; }
-  .jokers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.75rem 1.25rem; }
-  .joker { position: relative; display: flex; flex-direction: column; border-radius: 16px; padding: 10px;
-    background: #0d130e; border: 1px solid rgba(210,255,0,0.22);
-    box-shadow: inset 0 0 0 4px #0d130e, inset 0 0 0 5px rgba(210,255,0,0.12), 0 14px 34px rgba(0,0,0,0.45);
-    transform: rotate(var(--tilt, 0deg)); transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .25s ease, box-shadow .25s ease; }
-  .joker:hover { transform: rotate(0deg) translateY(-6px); border-color: var(--color--lime, #d2ff00);
-    box-shadow: inset 0 0 0 4px #0d130e, inset 0 0 0 5px rgba(210,255,0,0.3), 0 24px 48px rgba(0,0,0,0.6), 0 0 26px rgba(210,255,0,0.18); }
-  .joker.is-hidden { display: none; }
-  .joker-corner { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; line-height: 1;
-    font-family: 'Brier', serif; color: var(--color--lime, #d2ff00); pointer-events: none; }
-  .joker-corner b { font-size: 1.05rem; font-weight: 900; }
-  .joker-corner i { font-style: normal; font-size: 0.7rem; margin-top: 2px; }
-  .joker-corner.is-tl { top: 16px; left: 16px; }
-  .joker-corner.is-br { bottom: 16px; right: 16px; transform: rotate(180deg); }
-  .joker-art { height: 140px; border-radius: 10px; overflow: hidden; background: #090d0a; border: 1px solid rgba(255,255,255,0.06); }
-  .joker-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: saturate(0.85); transition: transform .5s ease, filter .3s ease; }
-  .joker:hover .joker-art img { transform: scale(1.05); filter: saturate(1); }
-  .joker-art.is-glyph { display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 45%, rgba(210,255,0,0.14), transparent 60%),
-                repeating-linear-gradient(45deg, rgba(210,255,0,0.05) 0 8px, transparent 8px 16px), #090d0a; }
-  .joker-art.is-glyph span { font-size: 3.2rem; color: var(--color--lime, #d2ff00); opacity: 0.8; text-shadow: 0 0 24px rgba(210,255,0,0.45); }
-  .joker-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 0.65rem 1.9rem; flex: 1; }
-  .joker-status { align-self: flex-start; font-family: 'MonaSans', monospace; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-    color: #111b12; background: var(--color--lime, #d2ff00); border-radius: 9999px; padding: 0.28rem 0.6rem; }
-  .joker-title { font-family: 'Brier', 'MonaSans', sans-serif; font-size: 1.3rem; font-weight: 800; color: #f2f5ea; margin: 0; line-height: 1.1; }
-  .joker-desc { font-family: 'MonaSans', sans-serif; font-size: 0.86rem; line-height: 1.5; color: rgba(242,245,234,0.72); margin: 0; flex: 1; }
-  .joker-private { font-family: 'MonaSans', monospace; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; color: rgba(242,245,234,0.4); }
-  @media (max-width: 600px) { .joker { transform: none; } .suite-rest.jokers { margin-top: 5rem; } }
-  @media (prefers-reduced-motion: reduce) { .joker, .joker:hover { transform: none; } }
-  /* mobile.html forces dark text on p / pills / links; keep joker text light */
-  #projects-deck-section .joker .joker-desc { color: rgba(242,245,234,0.72) !important; }
-  #projects-deck-section .joker .deck-card-stack span { color: rgba(242,245,234,0.85) !important; background: rgba(242,245,234,0.07) !important; border-color: rgba(242,245,234,0.14) !important; }
-  #projects-deck-section .joker .deck-card-link { color: var(--color--lime, #d2ff00) !important; }
-  #projects-deck-section .joker .joker-private { color: rgba(242,245,234,0.4) !important; }
-  #projects-deck-section .joker .joker-title { color: #f2f5ea !important; }
-</style>
+
   </div>
 </section>
 <div data-otot-section="" class="sticky-track is-home-otot"><div class="sticky-item"><section data-otot-top="" data-designmode-white="" class="s is-otot-home"><div class="c is-otot-home"><div class="otot-home-inner"><div class="otot-home-layout">
