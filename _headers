@@ -1,0 +1,23 @@
+# Cloudflare Pages cache rules.
+# Fonts never change: cache for a year. WebGL/Rive/CSS: 30 days (they may be replaced in place).
+/gl/*
+  Cache-Control: public, max-age=2592000
+/rive/*
+  Cache-Control: public, max-age=2592000
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=2592000
+/js/*
+  Cache-Control: public, max-age=604800
+/images/*
+  Cache-Control: public, max-age=604800
+
+# .glb / .hdr are served as octet-stream, which Cloudflare never compresses
+# (they went out at full size). The loaders read them as raw ArrayBuffers, so the
+# label doesn't matter to the app; giving them a type on Cloudflare's compressible
+# list turns on lossless edge compression. tracks-05.glb: 453 KB -> ~176 KB gzip.
+/gl/models/*
+  Content-Type: application/x-protobuf
+/gl/hdri/*
+  Content-Type: application/x-protobuf

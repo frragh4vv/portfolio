@@ -21,6 +21,15 @@
 
 <link rel="dns-prefetch" href="https://cdn.prod.website-files.com">
 
+<!-- Critical-path preloads: start the hero's WebGL assets in parallel with the main JS
+     instead of waiting for it to parse. URLs must match what the app requests exactly. -->
+<link rel="preload" href="./js/lando.OFF+BRAND.gold.js?v=20260910_03" as="script">
+<link rel="preload" href="/gl/models/helmet-21.glb" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="/gl/draco/draco_wasm_wrapper.js" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="/gl/draco/draco_decoder.wasm" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="/gl/hdri/studio_small_08_1k--light.hdr" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="/gl/fonts/Brier-Bold-msdf.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./fonts/67b6113a220f85ad6497495a_Brier-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link
       rel="preload"
       href="./fonts/67bc6274c5b4108b123aa4d5_MonaSans-VariableFont_wdth%2Cwght.woff2"
@@ -61,7 +70,6 @@
 <!---------------------------------------------------------------->
 
 <!--
-<script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=XWvzdS"></script>
 -->
 
 
@@ -70,8 +78,6 @@
 var _iub = _iub || [];
 _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"siteId":2095750,"cookiePolicyId":76795150, "banner":{ "acceptButtonCaptionColor":"#101400","acceptButtonColor":"#d2ff00","acceptButtonDisplay":true,"backgroundColor":"#101400","closeButtonRejects":true,"customizeButtonCaptionColor":"white","customizeButtonColor":"#101400","customizeButtonDisplay":true,"position":"float-top-center","textColor":"white" }};
 </script>
-<script type="text/javascript" src="//cs.iubenda.com/sync/2095750.js"></script>
-<script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
 -->
 
 <style>  
@@ -2424,7 +2430,20 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
   <div class="nav-brand w-embed" style="display:flex; align-items:center; height:100%; width: 140px; height: 40px;">
     <!-- Single Unified Morph Target Placeholder -->
   </div>
-</a><div data-nav-group="btns" class="btn-layout is-nav"><a data-theme="lime" data-anim="text-hover" href="mailto:raghavd1211@gmail.com" class="btn-w is-nav w-inline-block">
+</a><div data-nav-group="btns" class="btn-layout is-nav"><a data-theme="lime" data-anim="text-hover" href="./Raghav_Dadhich_Resume.pdf" download class="btn-w is-nav w-inline-block">
+  <div class="btn-inner">
+    <div class="btn-icon-w">
+      <div class="btn-icon-svg is-large w-embed">
+        <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="btn-inner-text-w is-nav">
+      <div split-text="chars" class="btn-text is-nav is-sm">Resume</div>
+    </div>
+  </div>
+</a><a data-theme="lime" data-anim="text-hover" href="mailto:raghavd1211@gmail.com" class="btn-w is-nav w-inline-block">
   <div class="btn-inner">
     <div class="btn-icon-w">
       <div class="btn-icon-svg is-large w-embed">
@@ -2443,9 +2462,9 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
   <div class="hero-role-rotator" id="hero-role-rotator">
     <span class="hero-role-word is-active">AI ENGINEER</span>
     <span class="hero-role-word">DATA ENGINEER</span>
-    <span class="hero-role-word">SYSTEMS ARCHITECT</span>
-    <span class="hero-role-word">AUTOMATION BUILDER</span>
-    <span class="hero-role-word">PROBLEM SOLVER</span>
+    <span class="hero-role-word">PYTHON DEVELOPER</span>
+    <span class="hero-role-word">FREELANCE BUILDER</span>
+    <span class="hero-role-word">RESEARCHER</span>
   </div>
 </div><div class="home-hero-next-race-w"><div class="home-hero-next-race-outline w-embed"><svg width="119" height="244" viewBox="0 0 119 244" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M118.5 6v232a5.5 5.5 0 0 1-5.5 5.5H6A5.5 5.5 0 0 1 .5 238V25A5.5 5.5 0 0 1 6 19.5h46.346c4.695 0 9.167-2 12.297-5.498l7.46-8.337A15.5 15.5 0 0 1 83.653.5H113a5.5 5.5 0 0 1 5.5 5.5Z" 
@@ -2471,7 +2490,7 @@ stroke="currentColor"/>
   </g>
 </svg></div><div class="btn-rive-w is-touch-swipe is-locked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.51 8.51">
 <g><path d="M7.89 7.89.63.63M.63 7.89 7.89.63"stroke="currentColor" stroke-width="0.17rem"/>
-</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">RAGHAV // AI &amp; DATA SYSTEMS ENGINEER</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"></div></div></div><div data-gl="carousel" class="gl-carousel"></div></div></div></section></div></div></div></div></div><div data-nav-theme-target="dark" class="hero-nav-theme is-1"></div><div data-nav-theme-target="light" class="hero-nav-theme is-2"></div><div data-hero-rive-tracker="" class="hero-eyebrow-tracker"></div><div data-hero-rive-tracker="" class="hero-rive-tracker"></div></div><section class="s"><div class="c"><div class="impact-content-w is-home"><div class="impact-icon-w"><div style="font-family: 'Brier', sans-serif; font-size: 1.25rem; color: var(--color--lime); letter-spacing: 0.1em; padding-bottom: 0.5rem;">// ABOUT ME</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">AI &amp; Systems Engineer</div></div><div data-anim-high="right, lime-off" split-text="lines" class="text-impact-lg-mona"><strong>Engineering</strong> intelligent systems, building high-throughput <strong>automation</strong> pipelines, and solving complex problems with pragmatic <strong>AI</strong> architectures.</div><div style="margin-top: 2rem; max-width: 780px;"><p style="font-family: 'MonaSans', sans-serif; font-size: 1.25rem; line-height: 1.65; color: rgba(255, 255, 255, 0.82); font-weight: 400;">I’m a builder driven by solving real friction. Rather than building for theory, I engineer solutions for immediate impact, whether that means automating intricate desktop workflows, orchestrating sub-second vector retrieval across massive datasets, or crafting ultra-lean serverless platforms with zero overhead. Every system I write is focused on speed, resilience, and clean, reliable execution.</p></div></div></div></section><section data-gl-change-to="white, dark-green-tint-1-low" data-horizontal-section="" data-h-color-from="dark-green" data-h-color-to="white" data-gl-change-track="" data-gl-change-from="dark-green, dark-green-tint-1" class="s is-horizontal-track"><div class="c is-horiz-scroll"><div class="horizontal-pin-wrap"><div class="horizontal-pin-spacer"><div class="horizontal-pin-sticky"><div class="horizontal-track">
+</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">RAGHAV // AI &amp; DATA SYSTEMS ENGINEER</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"></div></div></div><div data-gl="carousel" class="gl-carousel"></div></div></div></section></div></div></div></div></div><div data-nav-theme-target="dark" class="hero-nav-theme is-1"></div><div data-nav-theme-target="light" class="hero-nav-theme is-2"></div><div data-hero-rive-tracker="" class="hero-eyebrow-tracker"></div><div data-hero-rive-tracker="" class="hero-rive-tracker"></div></div><section class="s"><div class="c"><div class="impact-content-w is-home"><div class="impact-icon-w"><div style="font-family: 'Brier', sans-serif; font-size: 1.25rem; color: var(--color--lime); letter-spacing: 0.1em; padding-bottom: 0.5rem;">// ABOUT ME</div><div data-anim-high="right, lime" split-text="lines" class="text-eyebrow">AI &amp; Systems Engineer</div></div><div data-anim-high="right, lime-off" split-text="lines" class="text-impact-lg-mona"><strong>Engineering</strong> intelligent systems, building high-throughput <strong>automation</strong> pipelines, and solving complex problems with pragmatic <strong>AI</strong> architectures.</div><div style="margin-top: 2rem; max-width: 780px;"><p style="font-family: 'MonaSans', sans-serif; font-size: 1.25rem; line-height: 1.65; color: rgba(255, 255, 255, 0.82); font-weight: 400;">I’m a 2026 B.Tech (IoT, Honours in Research) graduate from Mumbai. At MitKat Advisory I built a hybrid RAG search service (sub-250ms over 1M+ embeddings) and multi-tenant PostgreSQL backends. At Hands In Technology I cleaned event data and built BI dashboards for the founder. As a freelancer I sold and ran ticketing infrastructure for two live events and built a LiteLLM gateway for a client. I won the Bizence national hackathon in 2024 and filed a patent for MedMate, an IoT medicine dispenser. Open to Python, data and AI engineering roles, and to freelance projects.</p></div></div></div></section><section data-gl-change-to="white, dark-green-tint-1-low" data-horizontal-section="" data-h-color-from="dark-green" data-h-color-to="white" data-gl-change-track="" data-gl-change-from="dark-green, dark-green-tint-1" class="s is-horizontal-track"><div class="c is-horiz-scroll"><div class="horizontal-pin-wrap"><div class="horizontal-pin-spacer"><div class="horizontal-pin-sticky"><div class="horizontal-track">
   <!-- Vertical Sidebar Header: Simply "MY HIGHLIGHTS" -->
   <div class="horizontal-vertical-header-col">
     <div class="horizontal-vertical-tag">// HIGHLIGHTS</div>
@@ -2490,7 +2509,7 @@ stroke="currentColor"/>
           <div split-text="lines" class="text-eyebrow">COMPETITION // 1ST PLACE WINNER</div>
         </div>
         <div class="horizontal-item-img-w highlight-img-w">
-          <img src="./images/projects/hackathon_bizence.webp" loading="eager" decoding="async" alt="Bizence National Hackathon 1st Place" class="image is-horizontal-scroll"/>
+          <img src="./images/projects/hackathon_bizence.webp" fetchpriority="low" loading="eager" decoding="async" alt="Bizence National Hackathon 1st Place" class="image is-horizontal-scroll"/>
         </div>
       </div>
     </div>
@@ -2516,7 +2535,7 @@ stroke="currentColor"/>
           <div split-text="lines" class="text-eyebrow">INTERNSHIP // AI ENGINEER</div>
         </div>
         <div class="horizontal-item-img-w highlight-img-w">
-          <img src="./images/projects/whomoved_scraper.webp" loading="eager" decoding="async" alt="MitKat Advisory Services AI Internship" class="image is-horizontal-scroll"/>
+          <img src="./images/projects/whomoved_scraper.webp" fetchpriority="low" loading="eager" decoding="async" alt="MitKat Advisory Services AI Internship" class="image is-horizontal-scroll"/>
         </div>
       </div>
     </div>
@@ -2524,10 +2543,10 @@ stroke="currentColor"/>
       <div class="highlight-inline-tag">MITKAT ADVISORY &bull; 2026</div>
       <h3 class="highlight-inline-title">WhoMoved &amp; RAG Systems</h3>
       <p class="highlight-inline-text">
-        Built OS-level visual scrapers using PyAutoGUI &amp; OpenCV bypassing bot detection. Orchestrated async Django daemons and integrated Google Gemini Flash with strict JSON schemas, plus &lt;250ms pgvector RAG.
+        Hybrid RAG search (pgvector HNSW + BM25) in FastAPI, &lt;250ms over 1M+ embeddings. PostgreSQL Row-Level Security for multi-tenant isolation. Gemini Flash extraction with strict JSON schemas and async Django workers.
       </p>
       <div class="highlight-inline-pills">
-        <span>PyAutoGUI</span><span>OpenCV</span><span>Gemini API</span><span>Django</span>
+        <span>FastAPI</span><span>pgvector</span><span>PostgreSQL</span><span>Gemini</span>
       </div>
     </div>
   </div>
@@ -2559,21 +2578,21 @@ stroke="currentColor"/>
     <div class="horizontal-item-w highlight-card-item">
       <div class="horizontal-item-layout">
         <div class="eyebrow-w">
-          <div split-text="lines" class="text-eyebrow">INTERNSHIP // DATA ENGINEER</div>
+          <div split-text="lines" class="text-eyebrow">RESEARCH // HONOURS DEGREE</div>
         </div>
         <div class="horizontal-item-img-w highlight-img-w">
-          <img src="./images/projects/snowflake_bigdata.webp" loading="eager" decoding="async" alt="Hands In Technology Data Internship" class="image is-horizontal-scroll"/>
+          <img src="./images/projects/ss_cborl.webp" fetchpriority="low" loading="eager" decoding="async" alt="CBORL contextual bandit research" class="image is-horizontal-scroll"/>
         </div>
       </div>
     </div>
     <div class="highlight-inline-desc">
-      <div class="highlight-inline-tag">HANDS IN TECH &bull; 2025–2026</div>
-      <h3 class="highlight-inline-title">Scalable ETL &amp; Pipelines</h3>
+      <div class="highlight-inline-tag">TCET MUMBAI &bull; 2026</div>
+      <h3 class="highlight-inline-title">CBORL Lead-Scoring Research</h3>
       <p class="highlight-inline-text">
-        Engineered scalable ETL data pipelines and REST APIs using Python &amp; SQL to process, clean, and standardize high-volume datasets. Optimized database schemas and automated cloud storage ingestion with high fault tolerance.
+        Contextual bandit (Bayesian NN + adaptive Thompson Sampling) for cold-start B2B lead scoring. 22.3% response rate vs 17.0–21.1% for baselines on a 10,000-business simulation. Presented at multiple colleges. <a href="https://github.com/frragh4vv/research_paper" target="_blank" style="text-decoration:underline;">Paper &amp; code &rarr;</a>
       </p>
       <div class="highlight-inline-pills">
-        <span>Python</span><span>SQL</span><span>ETL</span><span>Schema Design</span>
+        <span>PyTorch</span><span>Thompson Sampling</span><span>PostgreSQL</span><span>Redis</span>
       </div>
     </div>
   </div>
@@ -2585,21 +2604,21 @@ stroke="currentColor"/>
     <div class="horizontal-item-w highlight-card-item">
       <div class="horizontal-item-layout">
         <div class="eyebrow-w">
-          <div split-text="lines" class="text-eyebrow">FREELANCE // CLIENT SYSTEMS</div>
+          <div split-text="lines" class="text-eyebrow">FREELANCE // PAID CLIENTS</div>
         </div>
         <div class="horizontal-item-img-w highlight-img-w">
-          <img src="./images/projects/serverless_tickets.webp" loading="eager" decoding="async" alt="Serverless Ticketing & LiteLLM Gateway" class="image is-horizontal-scroll"/>
+          <img src="./images/projects/ss_tixdesk.webp" fetchpriority="low" loading="eager" decoding="async" alt="Serverless event ticketing" class="image is-horizontal-scroll"/>
         </div>
       </div>
     </div>
     <div class="highlight-inline-desc">
-      <div class="highlight-inline-tag">PRODUCTION CLIENT WORK &bull; 2024–2025</div>
-      <h3 class="highlight-inline-title">Edge Ticketing &amp; LiteLLM</h3>
+      <div class="highlight-inline-tag">2 EVENT CLIENTS &bull; 2024–2025</div>
+      <h3 class="highlight-inline-title">Event Ticketing Infrastructure</h3>
       <p class="highlight-inline-text">
-        Built zero-egress serverless event ticketing on Cloudflare Workers (&lt;50ms admission check) with in-browser QR generation. Architected LiteLLM multi-provider gateway balancing OpenAI, Claude, and DeepSeek to cut API costs.
+        Sold and ran ticketing for two live events, including Rangover: QR tickets, delivery and gate scanning. Cloudflare Workers API with &lt;50ms scan checks; 1,500+ QR codes generated in the browser at $0 egress.
       </p>
       <div class="highlight-inline-pills">
-        <span>Cloudflare</span><span>LiteLLM</span><span>FastAPI</span><span>$0 Egress</span>
+        <span>Cloudflare Workers</span><span>PostgreSQL</span><span>JavaScript</span><span>$0 Egress</span>
       </div>
     </div>
   </div>
@@ -2611,7 +2630,7 @@ stroke="currentColor"/>
     <div class="horizontal-item-w is-text-callout is-home-callout-2">
       <div class="horizontal-item-layout">
         <div class="horizontal-item-text-layout">
-          <div split-text="lines" class="horizontal-item-text c-dark-green-tint-1">Obsessed with building high-throughput pipelines, resilient architecture, and zero-overhead systems from concept to production.</div>
+          <div split-text="lines" class="horizontal-item-text c-dark-green-tint-1">I ship things people use: a live event's gate, a client's dashboard, a team's search API.</div>
           <div class="horizontal-rive-placeholder"><span style="font-family: 'Brier', sans-serif; font-size: 2rem; color: var(--color--lime); letter-spacing: 0.1em;">// RAGHAV</span></div>
         </div>
       </div>
@@ -2623,12 +2642,12 @@ stroke="currentColor"/>
 <section id="projects-deck-section" class="s" style="background: transparent !important; position: relative; overflow: visible; padding: 7rem 0 10rem 0; border-top: 1px solid rgba(255,255,255,0.08);">
   <div class="c" style="position: relative; z-index: 2;">
     <div style="text-align: center; margin-bottom: 2.5rem;">
-            <div style="font-family: 'Brier', sans-serif; font-size: 1.05rem; color: #2d552e; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 700;">// FEATURED SYSTEMS</div>
-      <h2 style="font-family: 'Brier', 'MonaSans', sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.8rem); font-weight: 900; line-height: 0.95; text-transform: uppercase; color: var(--color--dark-green, #171f18); letter-spacing: -0.03em; margin: 0;">
-        ENGINEERED <span style="color: #2b6127; text-decoration: underline; text-decoration-color: var(--color--lime);">SYSTEMS DECK</span>
+            <div style="font-family: 'Brier', sans-serif; font-size: 1.05rem; color: var(--color--lime, #d2ff00); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 700;">// SELECT SUITE</div>
+      <h2 style="font-family: 'Brier', 'MonaSans', sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.8rem); font-weight: 900; line-height: 0.95; text-transform: uppercase; color: #f2f5ea; letter-spacing: -0.03em; margin: 0;">
+        JACK OF ALL TRADES, <span style="color: var(--color--lime, #d2ff00); text-decoration: underline; text-decoration-color: var(--color--lime);">MASTER OF SOME</span>
       </h2>
-      <p style="font-family: 'MonaSans', sans-serif; font-size: 1.05rem; color: rgba(23, 31, 24, 0.82); max-width: 640px; margin: 1.25rem auto 0 auto; line-height: 1.55; font-weight: 500;">
-        Interactive systems showcase &mdash; hover cards to lift from deck and inspect architectures, latencies, and production stacks.
+      <p style="font-family: 'MonaSans', sans-serif; font-size: 1.05rem; color: rgba(242, 245, 234, 0.75); max-width: 640px; margin: 1.25rem auto 0 auto; line-height: 1.55; font-weight: 500;">
+        RAG search, event ticketing, a gym app, textile billing, a pixel-art RPG. I build what the problem needs. Hover a card for details; company and client code is described, not published.
       </p>
     </div>
 
@@ -2640,18 +2659,168 @@ stroke="currentColor"/>
       <button type="button" class="deck-float-arrow is-right" id="deck-arrow-right" aria-label="Slide Right">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
-      <div class="interactive-cards-deck">
+      <style id="deck-filter-style">
+  .deck-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0 auto 1.5rem; padding: 0 1rem; }
+  .deck-filter button { font-family: 'MonaSans', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.5rem 1.15rem; border-radius: 9999px; border: 1px solid rgba(242, 245, 234, 0.4); background: #141b15; color: #f2f5ea; cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease; }
+  .deck-filter button:hover { border-color: #d2ff00; color: #d2ff00; }
+  .deck-filter button[aria-pressed="true"] { background: #d2ff00; border-color: #d2ff00; color: #111713; }
+  .deck-filter button:focus-visible { outline: 2px solid #d2ff00; outline-offset: 2px; }
+  .interactive-cards-deck .deck-card.is-hidden { display: none !important; }
+  /* mobile deck sits on the light section */
+  .deck-filter button { border-color: rgba(23, 31, 24, 0.45); color: #171f18; background: #f2f2ea; }
+  .deck-filter button:hover { border-color: #171f18; color: #171f18; }
+  .deck-filter button[aria-pressed="true"] { background: #171f18; border-color: #171f18; color: #d2ff00; }
+  .deck-filter button:focus-visible { outline-color: #171f18; }
+  .interactive-cards-deck .deck-card.is-placed { transform: translateX(var(--x)) rotate(var(--r)) translateY(var(--y)); z-index: var(--z); }
+  .interactive-cards-deck .deck-card.is-placed:hover { transform: translateX(var(--x)) translateY(-2.8rem) rotate(0deg); }
+</style>
+<div class="deck-filter" role="group" aria-label="Filter projects by type">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+  <button type="button" data-filter="data" aria-pressed="false">Data</button>
+  <button type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+  <button type="button" data-filter="client" aria-pressed="false">Client work</button>
+</div>
+<script>
+(function () {
+  var ROLES = ["all", "backend", "data", "ai", "client"];
+  var deck, cards;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var busy = false, pending = null, dealt = false;
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var hits = function (el, role) { return role === "all" || (" " + el.dataset.tags + " ").indexOf(" " + role + " ") > -1; };
+  function slider() { var o = getComputedStyle(deck).overflowX; return o === "auto" || o === "scroll"; }
+  function jitter(n) { return (Math.random() - 0.5) * n; }
+  function done(anims) { return Promise.all(anims.map(function (a) { return a.finished.catch(function () {}); })); }
+  function clear(c) { c.getAnimations().forEach(function (a) { a.cancel(); }); c.style.zIndex = ""; }
+
+  function setUI(role) {
+    document.querySelectorAll(".deck-filter button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.filter === role ? "true" : "false");
+    });
+    document.querySelectorAll(".suite-item").forEach(function (s) { s.classList.toggle("is-hidden", !hits(s, role)); });
+  }
+  // fan positions for the visible cards (desktop)
+  function layout(role) {
+    var shown = cards.filter(function (c) { var h = hits(c, role); c.classList.toggle("is-hidden", !h); return h; });
+    shown.forEach(function (c, i) {
+      var off = i - (shown.length - 1) / 2;
+      c.style.setProperty("--x", off * (shown.length > 5 ? 10 : 12) + "rem");
+      c.style.setProperty("--r", off * 5 + "deg");
+      c.style.setProperty("--y", off * off * 0.5 + "rem");
+      c.style.setProperty("--z", i + 1);
+      c.classList.add("is-placed");
+    });
+    return shown;
+  }
+  function fanT(c) { var s = c.style; return "translateX(" + s.getPropertyValue("--x") + ") rotate(" + s.getPropertyValue("--r") + ") translateY(" + s.getPropertyValue("--y") + ")"; }
+  // stacked pile: desktop uses transform, the mobile slider uses translate/rotate (its transform is locked)
+  function pile(c, i, dx) {
+    return slider() ? { translate: dx + "px " + (-i * 2) + "px", rotate: jitter(5) + "deg" }
+                    : { transform: "translateX(0rem) rotate(" + jitter(5) + "deg) translateY(" + (-i * 0.12) + "rem)" };
+  }
+  function offsets(list) {
+    if (!slider() || !list.length) return list.map(function () { return 0; });
+    var x0 = list[0].offsetLeft;
+    return list.map(function (c) { return x0 - c.offsetLeft; });
+  }
+  function stackNow(list) {
+    var dx = offsets(list);
+    list.forEach(function (c, i) { clear(c); c.style.zIndex = i + 1; c.animate([pile(c, i, dx[i])], { duration: 0, fill: "forwards" }); });
+  }
+  async function gather(list) {
+    var dx = offsets(list), n = list.length;
+    await done(list.map(function (c, i) {
+      c.style.zIndex = i + 1;
+      return c.animate([pile(c, i, dx[i])], { duration: 380, delay: (n - 1 - i) * 35, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+    }));
+  }
+  async function shuffle(list) {
+    var dx = offsets(list), sl = slider();
+    for (var pass = 0; pass < 3; pass++) {
+      await done(list.map(function (c, i) {
+        var side = (i + pass) % 2 ? 1 : -1;
+        var k = sl ? { translate: (dx[i] + side * 46) + "px " + (-i * 2) + "px", rotate: side * 7 + "deg" }
+                   : { transform: "translateX(" + side * 6.5 + "rem) rotate(" + side * 9 + "deg) translateY(-0.6rem)" };
+        return c.animate([k], { duration: 190, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      }));
+      list.sort(function () { return Math.random() - 0.5; });
+      await done(list.map(function (c, i) {
+        c.style.zIndex = i + 1;
+        return c.animate([pile(c, i, dx[i])], { duration: 190, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      }));
+    }
+  }
+  async function spread(shown) {
+    var sl = slider();
+    await done(shown.map(function (c, i) {
+      c.style.zIndex = 100 - i;
+      var to = sl ? { translate: "0px 0px", rotate: "0deg" } : { transform: fanT(c) };
+      return c.animate([to], { duration: 560, delay: 120 + i * 95, easing: "cubic-bezier(.22,1.2,.36,1)", fill: "forwards" });
+    }));
+    shown.forEach(clear);
+  }
+  async function deal(role) {
+    if (busy) { pending = role; return; }
+    busy = true; dealt = true;
+    setUI(role);
+    if (reduce) { cards.forEach(clear); layout(role); busy = false; return; }
+    deck.classList.add("is-dealing");
+    if (slider()) deck.scrollTo({ left: 0, behavior: "smooth" });
+    var current = cards.filter(function (c) { return !c.classList.contains("is-hidden"); });
+    await gather(current);
+    await shuffle(current.slice());
+    var shown = layout(role);
+    stackNow(shown);
+    await wait(60);
+    await spread(shown);
+    deck.classList.remove("is-dealing");
+    busy = false;
+    if (pending) { var p = pending; pending = null; deal(p); }
+  }
+  function init() {
+    deck = document.querySelector(".interactive-cards-deck");
+    if (!deck) return;
+    cards = [].slice.call(deck.querySelectorAll(".deck-card"));
+    var param = new URLSearchParams(location.search).get("role");
+    var role = ROLES.indexOf(param) > -1 ? param : "all";
+    setUI(role);
+    var shown = layout(role);
+    if (!reduce) stackNow(shown);
+    document.querySelectorAll(".deck-filter button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        deal(b.dataset.filter);
+        var url = new URL(location.href);
+        if (b.dataset.filter === "all") url.searchParams.delete("role"); else url.searchParams.set("role", b.dataset.filter);
+        history.replaceState(null, "", url);
+      });
+    });
+    if (reduce || !("IntersectionObserver" in window)) { deal(role); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && !dealt) { io.disconnect(); deal(role); }
+    }, { threshold: 0.35 });
+    io.observe(deck);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<style id="deck-deal-style">
+  .interactive-cards-deck.is-dealing .deck-card { pointer-events: none; }
+</style>
+<div class="interactive-cards-deck">
       <!-- Card 1: VendorSpike RAG -->
-      <div class="deck-card card-1">
+      <div class="deck-card card-1" data-tags="backend ai">
         <div class="deck-card-media">
-          <img src="./images/projects/vendorspike_rag.webp" alt="VendorSpike Enterprise RAG" />
+          <img loading="lazy" decoding="async" src="./images/projects/vendorspike_rag.webp" alt="VendorSpike Enterprise RAG" />
           <div class="deck-card-badge">&lt;250MS // 1M+ VECTORS</div>
         </div>
         <div class="deck-card-content">
           <div>
-            <div class="deck-card-title">VendorSpike RAG Engine</div>
+            <div class="deck-card-title">Vendor Q&amp;A RAG (MitKat)</div>
             <p class="deck-card-desc">
-              Dual-retrieval enterprise RAG pipeline combining semantic pgvector search (HNSW index) and BM25 search with PostgreSQL multi-tenant RLS.
+              Company project: hybrid semantic (pgvector HNSW) + keyword (BM25) retrieval for a multi-tenant vendor SaaS, isolated with PostgreSQL RLS.
             </p>
           </div>
           <div>
@@ -2660,83 +2829,296 @@ stroke="currentColor"/>
               <span>pgvector</span>
               <span>HNSW</span>
             </div>
-            <a href="mailto:raghavd1211@gmail.com?subject=VendorSpike%20RAG" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="mailto:raghavd1211@gmail.com?subject=Vendor%20RAG%20walkthrough" class="deck-card-link">COMPANY CODE &middot; ASK FOR A WALKTHROUGH &rarr;</a>
           </div>
         </div>
       </div>
 
       <!-- Card 2: B2B RL Lead Engine -->
-      <div class="deck-card card-2">
+      <div class="deck-card card-2" data-tags="backend client">
         <div class="deck-card-media">
-          <img src="./images/projects/b2b_rl_pipeline.webp" alt="B2B RL Lead Engine" />
-          <div class="deck-card-badge">RL BANDIT // 3X CONVERSION</div>
+          <img loading="lazy" decoding="async" src="./images/projects/ss_tixdesk.webp" alt="TixDesk QR pass platform" />
+          <div class="deck-card-badge">2 PAID EVENTS // &lt;50MS SCANS</div>
         </div>
         <div class="deck-card-content">
           <div>
-            <div class="deck-card-title">B2B RL Lead Engine</div>
+            <div class="deck-card-title">TixDesk</div>
             <p class="deck-card-desc">
-              Multi-threaded Maps &amp; web crawler scoring digital maturity + Thompson Sampling bandit algorithm dynamically prioritizing highest-yield outreach.
+              Grew out of two paid event gigs into a product: design QR passes, sell online or bring your own buyers, scan at the door from any phone, see check-ins live. ₹10 a pass, no cut of sales.
+            </p>
+          </div>
+          <div>
+            <div class="deck-card-stack">
+              <span>Cloudflare</span>
+              <span>D1</span>
+              <span>JavaScript</span>
+            </div>
+            <a href="https://tixdesk.rd6405660.workers.dev" target="_blank" class="deck-card-link">LIVE SITE &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Distributed Lakehouse -->
+      <div class="deck-card card-3" data-tags="data ai">
+        <div class="deck-card-media">
+          <img loading="lazy" decoding="async" src="./images/projects/ss_renewal.webp" alt="Renewal Risk Intelligence Engine" />
+          <div class="deck-card-badge">CHURN RISK // DASHBOARD</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">Renewal Risk Engine</div>
+            <p class="deck-card-desc">
+              Merges customer CSVs, call notes, NPS and changelogs into one account view, scores upcoming renewals by risk, and explains each score in plain English.
+            </p>
+          </div>
+          <div>
+            <div class="deck-card-stack">
+              <span>Python</span>
+              <span>pandas</span>
+              <span>Streamlit</span>
+            </div>
+            <a href="https://github.com/frragh4vv/BusinessIntelligence_LLM" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Smart Finance Bot -->
+      <div class="deck-card card-4" data-tags="backend data">
+        <div class="deck-card-media">
+          <img loading="lazy" decoding="async" src="./images/projects/ss_paisapal.webp" alt="Paisa Pal expense bot" />
+          <div class="deck-card-badge">TELEGRAM BOT // LIVE</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">Paisa Pal</div>
+            <p class="deck-card-desc">
+              Track spending by texting a Telegram bot (“120 chai upi”): budgets, bill reminders, a daily nudge and a live web dashboard with passwordless login, all on one free Cloudflare Worker.
+            </p>
+          </div>
+          <div>
+            <div class="deck-card-stack">
+              <span>Cloudflare Workers</span>
+              <span>D1</span>
+              <span>grammY</span>
+            </div>
+            <a href="https://github.com/frragh4vv/expense-bot-telegram" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5: B2B Lead Engine -->
+      <div class="deck-card card-5" data-tags="data ai">
+        <div class="deck-card-media">
+          <img loading="lazy" decoding="async" src="./images/projects/ss_cborl.webp" alt="B2B Lead Engine" />
+          <div class="deck-card-badge">BANDIT // 200-SEED SIMULATION</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">B2B Lead Engine</div>
+            <p class="deck-card-desc">
+              Scores Google Maps businesses by digital maturity, then a Thompson Sampling bandit picks who to contact. Simulated: +21% conversions vs random; beats a fixed rule when the rule's assumption is wrong.
             </p>
           </div>
           <div>
             <div class="deck-card-stack">
               <span>Python</span>
               <span>Thompson</span>
-              <span>Scrapy</span>
+              <span>Streamlit</span>
             </div>
-            <a href="mailto:raghavd1211@gmail.com?subject=B2B%20RL%20Engine" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="https://github.com/frragh4vv/dms_prototype" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
       </div>
-
-      <!-- Card 3: Distributed Lakehouse -->
-      <div class="deck-card card-3">
+      <!-- Card 6: LiteLLM Gateway (client) -->
+      <div class="deck-card card-6" data-tags="backend ai client">
         <div class="deck-card-media">
-          <img src="./images/projects/snowflake_bigdata.webp" alt="Snowflake Distributed Lakehouse" />
-          <div class="deck-card-badge">5GB DATA // SNOWFLAKE</div>
+          <img loading="lazy" decoding="async" src="./images/projects/ss_litellm.webp" alt="LiteLLM multi-provider gateway" />
+          <div class="deck-card-badge">CLIENT // MULTI-PROVIDER LLM</div>
         </div>
         <div class="deck-card-content">
           <div>
-            <div class="deck-card-title">Distributed Lakehouse</div>
+            <div class="deck-card-title">LiteLLM Gateway</div>
             <p class="deck-card-desc">
-              5GB+ Yelp review lakehouse pipeline with AWS S3 staging, distributed Snowflake transformations, and Python sentiment classification UDFs.
+              Paid client build: ops issued per-team keys limited to approved models, with caching, request logs, budget limits, auto fallback, and a cost dashboard per team and provider.
             </p>
           </div>
           <div>
             <div class="deck-card-stack">
-              <span>Snowflake</span>
-              <span>AWS S3</span>
-              <span>Python UDF</span>
-            </div>
-            <a href="mailto:raghavd1211@gmail.com?subject=Snowflake%20Engine" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 4: Smart Finance Bot -->
-      <div class="deck-card card-4">
-        <div class="deck-card-media">
-          <img src="./images/projects/finance_assistant.webp" alt="Smart Finance Assistant" />
-          <div class="deck-card-badge">CONVERSATIONAL AI // RENDER</div>
-        </div>
-        <div class="deck-card-content">
-          <div>
-            <div class="deck-card-title">Smart Finance Bot</div>
-            <p class="deck-card-desc">
-              Telegram conversational assistant parsing unstructured income/expense entries with real-time budget telemetry, limits, and web dashboard.
-            </p>
-          </div>
-          <div>
-            <div class="deck-card-stack">
-              <span>Telegram API</span>
+              <span>LiteLLM</span>
+              <span>FastAPI</span>
               <span>Python</span>
-              <span>Render</span>
             </div>
-            <a href="mailto:raghavd1211@gmail.com?subject=Finance%20Bot" class="deck-card-link">INSPECT ARCHITECTURE &rarr;</a>
+            <a href="https://github.com/frragh4vv/llm-gateway-demo" target="_blank" class="deck-card-link">VIEW DEMO CODE &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 7: Rollcall (gym + tuition SaaS) -->
+      <div class="deck-card card-7" data-tags="backend client">
+        <div class="deck-card-media">
+          <img loading="lazy" decoding="async" src="./images/projects/ss_rollcall.webp" alt="Rollcall gym and tuition management" />
+          <div class="deck-card-badge">MULTI-TENANT // PWA</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">Rollcall</div>
+            <p class="deck-card-desc">
+              One codebase, two products: Rollcall Fit for gyms (members, fees, QR entry gate, live occupancy) and Rollcall Class for tuition centres. Each centre is a tenant; installable PWA.
+            </p>
+          </div>
+          <div>
+            <div class="deck-card-stack">
+              <span>Cloudflare Workers</span>
+              <span>D1</span>
+              <span>PWA</span>
+            </div>
+            <a href="https://github.com/frragh4vv/rollcall" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 8: AI Voice Receptionist -->
+      <div class="deck-card card-8" data-tags="ai backend">
+        <div class="deck-card-media">
+          <img loading="lazy" decoding="async" src="./images/projects/whomoved_scraper.webp" alt="AI voice receptionist" />
+          <div class="deck-card-badge">EN · HI · MR // VOICE AI</div>
+        </div>
+        <div class="deck-card-content">
+          <div>
+            <div class="deck-card-title">AI Voice Receptionist</div>
+            <p class="deck-card-desc">
+              Answers real phone calls in English, Hindi and Marathi, switching language mid-call, and books, checks or cancels appointments in Google Calendar via LLM tool calls.
+            </p>
+          </div>
+          <div>
+            <div class="deck-card-stack">
+              <span>Twilio</span>
+              <span>Deepgram</span>
+              <span>GPT-4o</span>
+            </div>
+            <a href="https://github.com/frragh4vv/ai-voice-receptionist" target="_blank" class="deck-card-link">VIEW CODE &rarr;</a>
           </div>
         </div>
       </div>
     </div>
+<div class="suite-rest jokers">
+  <div class="jokers-head">
+    <div class="jokers-eyebrow">// JOKERS IN THE DECK</div>
+    <p class="jokers-sub">Fun projects, side quests and things still cooking. Built because I wanted them to exist, not because anyone asked.</p>
+  </div>
+  <div class="suite-grid jokers-grid">
+    <article class="suite-item joker" data-tags="web" style="--tilt:-2deg">
+      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-art"><img src="./images/projects/ss_digiworld.webp" alt="Raghav&rsquo;s Digital World screenshot" loading="lazy" decoding="async" /></div>
+      <div class="joker-body">
+        <div class="joker-status">Ongoing &middot; for fun</div>
+        <h3 class="joker-title">Raghav&rsquo;s Digital World</h3>
+        <p class="joker-desc">My personal site as a 16-bit RPG: walk a pixel avatar round my room and inspect things to learn about me. Live guestbook on Workers + D1.</p>
+        <div class="deck-card-stack"><span>React</span><span>three.js</span><span>Cloudflare</span></div>
+        <a href="https://digi-world.rd6405660.workers.dev" target="_blank" rel="noopener" class="deck-card-link">PLAY IT &rarr;</a>
+      </div>
+    </article>
+    <article class="suite-item joker" data-tags="backend client ai" style="--tilt:1.5deg">
+      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-art"><img src="./images/projects/ss_textile.webp" alt="Textile Ops v2 screenshot" loading="lazy" decoding="async" /></div>
+      <div class="joker-body">
+        <div class="joker-status">Side quest &middot; family shop</div>
+        <h3 class="joker-title">Textile Ops v2</h3>
+        <p class="joker-desc">Billing and stock for a textile shop, in Hindi or English: GST bills, FIFO payment clearing, and a Telegram bot that reads dyer challan photos with Workers AI.</p>
+        <div class="deck-card-stack"><span>Workers</span><span>D1</span><span>React</span><span>Workers AI</span></div>
+        <span class="joker-private">PRIVATE REPO</span>
+      </div>
+    </article>
+    <article class="suite-item joker" data-tags="data" style="--tilt:-1deg">
+      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-art"><img src="./images/projects/ss_scraper.webp" alt="gmaps-scraper screenshot" loading="lazy" decoding="async" /></div>
+      <div class="joker-body">
+        <div class="joker-status">Tool I use</div>
+        <h3 class="joker-title">gmaps-scraper</h3>
+        <p class="joker-desc">Maps lead scraper: one HTTP request per search instead of a browser, an adaptive grid over any city from OpenStreetMap, and a local web UI.</p>
+        <div class="deck-card-stack"><span>Python</span><span>Botasaurus</span><span>OSM</span></div>
+        <span class="joker-private">PRIVATE REPO</span>
+      </div>
+    </article>
+    <article class="suite-item joker" data-tags="ai data" style="--tilt:2deg">
+      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-art is-glyph" aria-hidden="true"><span>&#9733;</span></div>
+      <div class="joker-body">
+        <div class="joker-status">Ongoing &middot; my job hunt</div>
+        <h3 class="joker-title">Job Autopilot</h3>
+        <p class="joker-desc">Pulls entry-level jobs from Greenhouse, Lever and Ashby boards, scores them against my resumes, and has Claude fill the forms. I review and press submit.</p>
+        <div class="deck-card-stack"><span>Python</span><span>Claude</span><span>IMAP</span></div>
+        <span class="joker-private">PRIVATE REPO</span>
+      </div>
+    </article>
+    <article class="suite-item joker" data-tags="data ai" style="--tilt:-1.5deg">
+      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-art is-glyph" aria-hidden="true"><span>&#9733;</span></div>
+      <div class="joker-body">
+        <div class="joker-status">Ongoing research</div>
+        <h3 class="joker-title">Maps Lead Discovery</h3>
+        <p class="joker-desc">With a fixed budget of paid maps API requests, which search policy finds the most target businesses? Learning policies vs a grid sweep, by offline replay.</p>
+        <div class="deck-card-stack"><span>Python</span><span>Bandits</span><span>Replay eval</span></div>
+        <span class="joker-private">PRIVATE REPO</span>
+      </div>
+    </article>
+    <article class="suite-item joker" data-tags="ai backend" style="--tilt:1deg">
+      <div class="joker-corner is-tl" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-corner is-br" aria-hidden="true"><b>J</b><i>&#9733;</i></div>
+      <div class="joker-art is-glyph" aria-hidden="true"><span>&#9733;</span></div>
+      <div class="joker-body">
+        <div class="joker-status">Tinkering</div>
+        <h3 class="joker-title">Mindful</h3>
+        <p class="joker-desc">Focus and time-tracking desktop app: log time in plain English through an LLM, tray reminders, and an Expo mobile companion.</p>
+        <div class="deck-card-stack"><span>Flask</span><span>PyWebView</span><span>Expo</span></div>
+        <span class="joker-private">PRIVATE REPO</span>
+      </div>
+    </article>
+  </div>
+</div>
+<style id="suite-rest-style">
+  .suite-rest.jokers { max-width: 1180px; margin: 9rem auto 0; padding: 0 1.25rem; position: relative; z-index: 2; }
+  .jokers-head { text-align: center; margin-bottom: 2.5rem; }
+  .jokers-eyebrow { font-family: 'Brier', sans-serif; font-size: 1.05rem; letter-spacing: 0.2em; color: var(--color--lime, #d2ff00); font-weight: 700; }
+  #projects-deck-section .jokers-sub { font-family: 'MonaSans', sans-serif; font-size: 1rem; line-height: 1.55; color: rgba(242,245,234,0.7) !important; max-width: 560px; margin: 0.75rem auto 0; }
+  .jokers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.75rem 1.25rem; }
+  .joker { position: relative; display: flex; flex-direction: column; border-radius: 16px; padding: 10px;
+    background: #0d130e; border: 1px solid rgba(210,255,0,0.22);
+    box-shadow: inset 0 0 0 4px #0d130e, inset 0 0 0 5px rgba(210,255,0,0.12), 0 14px 34px rgba(0,0,0,0.45);
+    transform: rotate(var(--tilt, 0deg)); transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .25s ease, box-shadow .25s ease; }
+  .joker:hover { transform: rotate(0deg) translateY(-6px); border-color: var(--color--lime, #d2ff00);
+    box-shadow: inset 0 0 0 4px #0d130e, inset 0 0 0 5px rgba(210,255,0,0.3), 0 24px 48px rgba(0,0,0,0.6), 0 0 26px rgba(210,255,0,0.18); }
+  .joker.is-hidden { display: none; }
+  .joker-corner { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; line-height: 1;
+    font-family: 'Brier', serif; color: var(--color--lime, #d2ff00); pointer-events: none; }
+  .joker-corner b { font-size: 1.05rem; font-weight: 900; }
+  .joker-corner i { font-style: normal; font-size: 0.7rem; margin-top: 2px; }
+  .joker-corner.is-tl { top: 16px; left: 16px; }
+  .joker-corner.is-br { bottom: 16px; right: 16px; transform: rotate(180deg); }
+  .joker-art { height: 140px; border-radius: 10px; overflow: hidden; background: #090d0a; border: 1px solid rgba(255,255,255,0.06); }
+  .joker-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: saturate(0.85); transition: transform .5s ease, filter .3s ease; }
+  .joker:hover .joker-art img { transform: scale(1.05); filter: saturate(1); }
+  .joker-art.is-glyph { display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 45%, rgba(210,255,0,0.14), transparent 60%),
+                repeating-linear-gradient(45deg, rgba(210,255,0,0.05) 0 8px, transparent 8px 16px), #090d0a; }
+  .joker-art.is-glyph span { font-size: 3.2rem; color: var(--color--lime, #d2ff00); opacity: 0.8; text-shadow: 0 0 24px rgba(210,255,0,0.45); }
+  .joker-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 0.65rem 1.9rem; flex: 1; }
+  .joker-status { align-self: flex-start; font-family: 'MonaSans', monospace; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #111b12; background: var(--color--lime, #d2ff00); border-radius: 9999px; padding: 0.28rem 0.6rem; }
+  .joker-title { font-family: 'Brier', 'MonaSans', sans-serif; font-size: 1.3rem; font-weight: 800; color: #f2f5ea; margin: 0; line-height: 1.1; }
+  .joker-desc { font-family: 'MonaSans', sans-serif; font-size: 0.86rem; line-height: 1.5; color: rgba(242,245,234,0.72); margin: 0; flex: 1; }
+  .joker-private { font-family: 'MonaSans', monospace; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; color: rgba(242,245,234,0.4); }
+  @media (max-width: 600px) { .joker { transform: none; } .suite-rest.jokers { margin-top: 5rem; } }
+  @media (prefers-reduced-motion: reduce) { .joker, .joker:hover { transform: none; } }
+  /* mobile.html forces dark text on p / pills / links; keep joker text light */
+  #projects-deck-section .joker .joker-desc { color: rgba(242,245,234,0.72) !important; }
+  #projects-deck-section .joker .deck-card-stack span { color: rgba(242,245,234,0.85) !important; background: rgba(242,245,234,0.07) !important; border-color: rgba(242,245,234,0.14) !important; }
+  #projects-deck-section .joker .deck-card-link { color: var(--color--lime, #d2ff00) !important; }
+  #projects-deck-section .joker .joker-private { color: rgba(242,245,234,0.4) !important; }
+  #projects-deck-section .joker .joker-title { color: #f2f5ea !important; }
+</style>
   </div>
 </section>
 <div data-otot-section="" class="sticky-track is-home-otot"><div class="sticky-item"><section data-otot-top="" data-designmode-white="" class="s is-otot-home"><div class="c is-otot-home"><div class="otot-home-inner"><div class="otot-home-layout">
@@ -2989,5 +3371,33 @@ window.addEventListener('DOMContentLoaded', function() {
   })();
 </script>
 
+<nav class="site-dock" aria-label="Quick links">
+  <a href="./Raghav_Dadhich_Resume.pdf" download class="site-dock-link">Resume <span aria-hidden="true">&darr;</span></a>
+  <a href="mailto:raghavd1211@gmail.com" class="site-dock-link">Contact <span aria-hidden="true">&nearr;</span></a>
+  <a href="https://digi-world.rd6405660.workers.dev" target="_blank" rel="noopener" class="site-dock-link is-play"><i class="site-dock-dot" aria-hidden="true"></i>Digital world <span aria-hidden="true">&nearr;</span></a>
+</nav>
+<style id="site-dock-style">
+  /* quick links live in one quiet dock; the old lime nav pills are retired */
+  .btn-layout.is-nav[data-nav-group="btns"] { display: none !important; }
+  .site-dock { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9999; display: flex; align-items: center;
+    padding: 0.3rem; border-radius: 9999px; border: 1px solid rgba(242,245,234,0.12);
+    background: rgba(17,23,18,0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .site-dock-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.85rem; border-radius: 9999px;
+    font-family: "Mona Sans Variable", "MonaSans", Arial, sans-serif; font-variation-settings: "wght" 650, "wdth" 100;
+    font-size: 0.625rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    color: rgba(242,245,234,0.62) !important; text-decoration: none; transition: color .2s ease, background-color .2s ease; }
+  .site-dock-link + .site-dock-link { position: relative; }
+  .site-dock-link + .site-dock-link::before { content: ""; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: rgba(242,245,234,0.12); }
+  .site-dock-link span { opacity: 0.55; transition: transform .2s ease, opacity .2s ease; }
+  .site-dock-link:hover { color: #f2f5ea !important; background: rgba(242,245,234,0.06); }
+  .site-dock-link:hover span { opacity: 1; transform: translate(1px, -1px); }
+  .site-dock-link.is-play:hover { color: var(--color--lime, #d2ff00) !important; }
+  .site-dock-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color--lime, #d2ff00); box-shadow: 0 0 8px var(--color--lime, #d2ff00); animation: dockPulse 2.4s ease-in-out infinite; }
+  @keyframes dockPulse { 50% { opacity: 0.3; } }
+  @media (max-width: 600px) {
+    .site-dock { left: 50%; right: auto; transform: translateX(-50%); bottom: 0.75rem; }
+    .site-dock-link { padding: 0.55rem 0.7rem; }
+  }
+</style>
 </body>
 </html>
